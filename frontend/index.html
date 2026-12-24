@@ -1,0 +1,2560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141e">
+    <title>MARDA — Personal AI Workspace</title>
+    <link rel="stylesheet" href="/assets/css/app.css?v=20261224">
+    <link rel="stylesheet" href="/assets/css/social_hub.css?v=20261224">
+    <link rel="stylesheet" href="/assets/css/personal.css?v=20261225c">
+    <link rel="stylesheet" href="/assets/css/notch.css?v=20261224">
+    <script src="/assets/js/app.js?v=20261225" defer></script>
+    <script src="/assets/js/social_hub.js?v=20261225c" defer></script>
+    <script src="/assets/js/video_studio.js?v=20261225b" defer></script>
+    <script src="/assets/js/company_desk.js?v=20261224" defer></script>
+    <script src="/assets/js/personal.js?v=20261225" defer></script>
+    <script src="/assets/js/security_guard.js?v=20261225" defer></script>
+    <script src="/assets/js/notch.js?v=20261224" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main id="login-view" class="login-layout">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <p class="eyebrow">PRIVATE · LOCAL · CONTROLLED</p>
+        <h1 id="login-title">Welcome to MARDA</h1>
+        <p class="muted">Your local assistant workspace. Sign in with the one-time token shown in the terminal running MARDA.</p>
+        <form id="login-form">
+          <label for="bootstrap-token">One-time local sign-in token</label>
+          <input id="bootstrap-token" name="bootstrap_token" type="password" autocomplete="one-time-code" required minlength="32">
+          <button class="button button-primary" type="submit">Open local workspace <span aria-hidden="true">→</span></button>
+        </form>
+        <button id="quick-unlock-btn" class="button button-secondary" type="button">Unlock on this PC (No Token)</button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <p class="security-note"><span class="status-dot status-online"></span> This service listens on this computer only.</p>
+      </section>
+    </main>
+
+    <div id="app-view" class="app-shell" hidden>
+      <div id="marda-notch-root" class="marda-notch-root" data-notch-theme="minimal" hidden></div>
+      <aside id="sidebar" class="sidebar">
+        <a class="brand" href="/" aria-label="MARDA home">
+          <span class="brand-mark brand-mark-small" aria-hidden="true">M</span>
+          <span><strong>MARDA</strong><small>PERSONAL ASSISTANT</small></span>
+        </a>
+        <nav class="navigation nav-scroll" aria-label="Main navigation">
+          <div class="nav-group-label">WORKSPACE</div>
+          <button class="nav-item active" type="button" data-section="overview" title="Overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-text">Overview</span></button>
+          <button class="nav-item" type="button" data-section="voice" title="Voice and Devices"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span><span class="nav-text">Voice &amp; Devices</span></button>
+
+          <div class="nav-group-label">COMMUNICATE</div>
+          <button class="nav-item" type="button" data-section="social" title="Inbox, Companies, Accounts &amp; Setup"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span class="nav-text">Inbox &amp; Desk</span><span id="nav-unread-badge" class="nav-pill-badge" hidden>0</span></button>
+          <button class="nav-item" type="button" data-section="social_studio" title="Content Studio, AI Auto-Post, Analytics &amp; Reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="nav-text">Content &amp; Growth</span></button>
+
+          <div class="nav-group-label">WORK &amp; PLAN</div>
+          <button class="nav-item" type="button" data-section="tasks" title="Projects and Tasks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="nav-text">Projects &amp; Tasks</span></button>
+          <button class="nav-item" type="button" data-section="planner" title="Planner and Calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span><span class="nav-text">Planner &amp; Calendar</span></button>
+          <button class="nav-item" type="button" data-section="reminders" title="Alerts and Reminders"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span class="nav-text">Alerts &amp; Reminders</span></button>
+
+          <div class="nav-group-label">KNOWLEDGE</div>
+          <button class="nav-item" type="button" data-section="knowledge" title="Knowledge Library and Research"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8"/></svg></span><span class="nav-text">Knowledge &amp; Research</span></button>
+
+          <div class="nav-group-label">SYSTEM</div>
+          <button class="nav-item" type="button" data-section="desktop" title="Desktop, Automation and Settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="nav-text">Desktop &amp; System</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-user-row">
+            <span id="sidebar-user-avatar" class="avatar avatar-sm" aria-hidden="true">M</span>
+            <strong id="sidebar-user-name" class="sidebar-user-name">Owner</strong>
+          </div>
+          <button id="sign-out" class="sign-out" type="button">Sign out</button>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PERSONAL WORKSPACE</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <div class="topbar-right">
+            <button id="sidebar-toggle" class="icon-button" type="button" aria-label="Collapse navigation" aria-controls="sidebar" aria-expanded="true" title="Collapse navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m8-12-3 3 3 3"/></svg></button>
+            <button id="topbar-approvals-badge" class="marda-approvals-pill" type="button" hidden title="Review pending AI approvals">0 Pending</button>
+            <button id="topbar-ai-copilot-btn" class="button button-secondary marda-topbar-ai-btn" type="button" aria-expanded="false" title="Toggle in-tab AI Copilot (Alt+A)">✨ AI Assist</button>
+            <div class="global-search-container">
+              <label class="global-search-label" for="global-search">Search local notes and tasks</label>
+              <input id="global-search" type="search" maxlength="200" placeholder="Search notes and tasks…" autocomplete="off">
+              <div id="global-search-results" class="global-search-results" role="region" aria-label="Search results" aria-live="polite" hidden></div>
+            </div>
+            <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+            <button id="topbar-alarm-btn" class="icon-button marda-alarm-btn" type="button" aria-label="Schedule Alarms" title="Schedule alarms active (click for settings or to stop ringing)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6m20 0-3-3"/></svg>
+            </button>
+            <button id="topbar-notch-btn" class="icon-button" type="button" aria-label="Toggle Command Notch" title="Toggle Command Notch (Alt+N)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 9h8M8 14h5"/></svg>
+            </button>
+            <div class="notif-bell-wrap">
+              <button id="notification-bell-btn" class="icon-button" type="button" aria-label="Notifications" title="Notifications" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                <span id="notification-bell-count" class="notif-badge" hidden>0</span>
+              </button>
+              <div id="notification-bell-panel" class="notif-popover" hidden>
+                <div class="notif-popover-head">
+                  <strong>Notifications</strong>
+                  <div class="pi-row">
+                    <button id="notif-clear-read" class="note-action" type="button">Clear read</button>
+                    <button id="notif-mark-all-read" class="note-action" type="button">Mark all read</button>
+                  </div>
+                </div>
+                <div id="notif-popover-list" class="notif-popover-list"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div id="marda-flow-strip" class="marda-flow-strip" aria-label="Workflow navigation"></div>
+
+        <div id="marda-alarm-banner" class="marda-alarm-banner" role="alertdialog" aria-live="assertive" hidden></div>
+
+        <section id="marda-tab-copilot" class="marda-copilot-bar" aria-label="Contextual Tab AI Assistant" hidden>
+          <div class="marda-copilot-head">
+            <div class="pi-row">
+              <span id="marda-copilot-badge" class="pi-badge pi-badge-ok">MARDA AI · Overview</span>
+              <span id="marda-copilot-hint" class="muted small">Ask AI to act on this tab or draft with inline AI Write buttons inside forms.</span>
+            </div>
+            <button id="marda-copilot-close" class="note-action" type="button" title="Collapse AI bar">Hide</button>
+          </div>
+          <div id="marda-copilot-chips" class="marda-copilot-chips"></div>
+          <form id="marda-copilot-form" class="pi-row marda-copilot-form">
+            <input id="marda-copilot-input" maxlength="1000" placeholder="Ask MARDA AI to plan, schedule, create, or organize in this tab..." required>
+            <button id="marda-copilot-send" class="button button-primary" type="submit">Ask AI</button>
+          </form>
+          <div id="marda-copilot-pending-bar" class="marda-pending-bar" hidden></div>
+          <div id="marda-copilot-result" class="marda-copilot-result" hidden></div>
+        </section>
+
+        <main id="overview-content" class="content">
+          <section id="marda-home-flow" class="marda-home-flow" aria-label="Quick workflow launcher">
+            <button class="marda-home-flow-card flow-rose" type="button" data-go-section="accounts">
+              <span class="flow-step-tag">STEP 1</span>
+              <strong>Connect Accounts</strong>
+              <span id="home-flow-accounts" class="flow-meta">Gmail, Telegram, LinkedIn…</span>
+              <span class="flow-arrow">Open →</span>
+            </button>
+            <button class="marda-home-flow-card flow-pink" type="button" data-go-section="inbox">
+              <span class="flow-step-tag">STEP 2</span>
+              <strong>Triage Inbox</strong>
+              <span id="home-flow-unread" class="flow-meta">0 unread</span>
+              <span class="flow-arrow">Review →</span>
+            </button>
+            <button class="marda-home-flow-card flow-violet" type="button" data-go-section="planner">
+              <span class="flow-step-tag">STEP 3</span>
+              <strong>Plan &amp; Focus</strong>
+              <span id="home-flow-plan" class="flow-meta">Schedule today &amp; alarms</span>
+              <span class="flow-arrow">Plan →</span>
+            </button>
+            <button class="marda-home-flow-card flow-teal" type="button" data-go-section="voice">
+              <span class="flow-step-tag">STEP 4</span>
+              <strong>Voice &amp; Desktop</strong>
+              <span id="home-flow-system" class="flow-meta">Hands-free · Camera · Notch</span>
+              <span class="flow-arrow">Launch →</span>
+            </button>
+          </section>
+
+          <section class="marda-live-dashboard-grid" aria-label="Live Overview Dashboard">
+            <div id="marda-ov-screentime-music" class="mn-surface"><p class="muted small">Loading live music, screen time &amp; recent files…</p></div>
+            <div id="marda-ov-system" class="mn-surface"><p class="muted small">Loading system vitals…</p></div>
+            <div id="marda-ov-weather" class="mn-surface"><p class="muted small">Loading live weather…</p></div>
+            <div id="marda-ov-ai-pulse" class="mn-surface"><p class="muted small">Loading AI &amp; Claude Code consistency pulse…</p></div>
+            <div id="marda-ov-analytics" class="mn-surface"><p class="muted small">Loading workspace &amp; founder analytics…</p></div>
+          </section>
+
+          <details class="marda-tech-drawer">
+            <summary>System Diagnostics, Background Workers &amp; Capability Register</summary>
+            <div class="marda-tech-drawer-body">
+              <p id="overview-subtitle" class="muted small">Local SQLite status, health checks, and background schedulers.</p>
+              <span id="last-updated" class="muted small"></span>
+              <section class="status-grid" aria-label="System capabilities">
+                <article class="status-card">
+                  <div class="card-icon icon-purple">◈</div>
+                  <div class="card-label">Local API</div>
+                  <div id="api-status" class="card-value">Checking…</div>
+                  <div class="card-foot">Loopback only · authenticated</div>
+                </article>
+                <article class="status-card">
+                  <div class="card-icon icon-blue">▦</div>
+                  <div class="card-label">SQLite</div>
+                  <div id="sqlite-status" class="card-value">Checking…</div>
+                  <div class="card-foot">Local database · schema managed</div>
+                </article>
+                <article class="status-card">
+                  <div class="card-icon icon-amber">✳</div>
+                  <div class="card-label">AI assistant</div>
+                  <div id="ai-status" class="card-value">Checking…</div>
+                  <div id="ai-status-foot" class="card-foot">Local planner + configured provider</div>
+                </article>
+                <article class="status-card">
+                  <div class="card-icon icon-green">⌁</div>
+                  <div class="card-label">Local voice</div>
+                  <div id="voice-status" class="card-value">Checking…</div>
+                  <div id="voice-status-foot" class="card-foot">Hardware capability check</div>
+                </article>
+              </section>
+              <section id="pi-overview-summary" class="pi-grid-3"></section>
+              <section class="pi-grid-2">
+                <article class="panel-card">
+                  <div class="panel-heading"><div><p class="eyebrow">HONEST DIAGNOSTICS</p><h2>Integration status</h2></div></div>
+                  <div id="pi-overview-issues" class="pi-stack"><p class="muted small">Checking integrations…</p></div>
+                </article>
+                <article class="panel-card">
+                  <div class="panel-heading"><div><p class="eyebrow">SCHEDULER &amp; ROUTINES</p><h2>Background workers</h2></div></div>
+                  <div id="pi-overview-scheduler" class="pi-stack"></div>
+                  <div id="pi-overview-routines" class="pi-stack"></div>
+                </article>
+              </section>
+              <section class="lower-grid">
+                <article class="panel-card">
+                  <div class="panel-heading"><div><p class="eyebrow">CAPABILITY REGISTER</p><h2>Available modules</h2></div><span class="panel-count">HONEST STATUS</span></div>
+                  <div id="capability-list" class="capability-list">
+                    <p class="muted">Loading capability status…</p>
+                  </div>
+                </article>
+                <article class="panel-card progress-card">
+                  <p class="eyebrow">BUILD STATUS</p>
+                  <h2>Unified MARDA Workspace</h2>
+                  <p class="muted">All data lives locally in SQLite behind one authenticated session.</p>
+                </article>
+              </section>
+            </div>
+          </details>
+
+          <footer class="footer"><span>MARDA · LOCAL BY DESIGN</span><span id="websocket-status">Live updates connecting…</span></footer>
+        </main>
+        <main id="knowledge-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">UNIFIED MEMORY</p>
+              <h2>Personal Knowledge Library</h2>
+              <p class="muted small">Save papers, links, notes, and decisions with full-text &amp; semantic search.</p>
+            </div>
+            <div class="pi-row">
+              <button class="button button-secondary" type="button" data-open-copilot="1">✨ Research with AI</button>
+              <button id="pi-kl-export-json" class="button button-secondary" type="button">Export JSON</button>
+              <button id="pi-kl-export-csv" class="button button-secondary" type="button">Export CSV</button>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">SAVE TO KNOWLEDGE</p><h2>Add item</h2></div></div>
+              <form id="pi-kl-form" class="compact-form">
+                <label for="pi-kl-title">Title</label>
+                <input id="pi-kl-title" required maxlength="300">
+                <div class="pi-row">
+                  <select id="pi-kl-kind">
+                    <option value="paper">Research paper</option>
+                    <option value="article">Article</option>
+                    <option value="social_discussion">Social discussion</option>
+                    <option value="reddit_post">Reddit post</option>
+                    <option value="telegram_message">Telegram message</option>
+                    <option value="linkedin_discussion">LinkedIn discussion</option>
+                    <option value="link">Website link</option>
+                    <option value="document">Document</option>
+                    <option value="note" selected>Note</option>
+                    <option value="media">Media reference</option>
+                    <option value="idea">Project idea</option>
+                    <option value="explanation">Technical explanation</option>
+                    <option value="opportunity">Business opportunity</option>
+                    <option value="decision">Decision</option>
+                    <option value="lesson">Lesson learned</option>
+                  </select>
+                  <input id="pi-kl-topic" placeholder="Topic (e.g. Medical Sensors)">
+                  <select id="pi-kl-project"><option value="">No project (suggest instead)</option></select>
+                </div>
+                <label for="pi-kl-url">Source URL (used for duplicate detection)</label>
+                <input id="pi-kl-url" type="url" placeholder="https://...">
+                <label for="pi-kl-content">Content / Abstract</label>
+                <textarea id="pi-kl-content" rows="3"></textarea>
+                <label for="pi-kl-notes">Your Notes</label>
+                <input id="pi-kl-notes" placeholder="Why this matters...">
+                <div class="pi-row">
+                  <input id="pi-kl-tags" placeholder="Tags (comma separated)">
+                  <input id="pi-kl-retention" type="number" min="1" placeholder="Retention days (optional)">
+                </div>
+                <button class="button button-primary" type="submit">Save to Knowledge Library</button>
+                <div class="marda-ai-write-box"><button type="button" class="button button-secondary marda-ai-write-trigger" data-ai-write-form="pi-kl-form">✨ AI Write / Fill</button></div>
+              </form>
+              <form id="pi-kl-collection-form" class="pi-row">
+                <input id="pi-kl-col-name" placeholder="New topic collection name" required>
+                <button class="button button-secondary" type="submit">Create collection</button>
+              </form>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">FULL-TEXT &amp; SEMANTIC RETRIEVAL</p><h2>Library items</h2></div></div>
+              <div class="pi-row">
+                <input id="pi-kl-search" type="search" placeholder="Search full-text & semantic...">
+                <select id="pi-kl-kind-filter">
+                  <option value="">All kinds</option>
+                  <option value="paper">Papers</option>
+                  <option value="article">Articles</option>
+                  <option value="opportunity">Opportunities</option>
+                  <option value="idea">Ideas</option>
+                  <option value="decision">Decisions</option>
+                  <option value="note">Notes</option>
+                </select>
+                <select id="pi-kl-col-filter"><option value="">All collections</option></select>
+              </div>
+              <div id="pi-kl-list" class="pi-stack"></div>
+            </article>
+          </section>
+          <details class="marda-tech-drawer">
+            <summary>Legacy Quick Notes</summary>
+            <div class="marda-tech-drawer-body">
+              <section class="knowledge-layout">
+                <article class="panel-card note-editor">
+                  <div class="panel-heading"><div><p class="eyebrow">PERSONAL LIBRARY</p><h2 id="note-form-heading">Create a note</h2></div></div>
+                  <form id="note-form">
+                    <label for="note-title">Title</label>
+                    <input id="note-title" name="title" maxlength="200" required>
+                    <label for="note-body">Note</label>
+                    <textarea id="note-body" name="body" maxlength="50000" rows="7"></textarea>
+                    <label for="note-tags">Tags <span class="muted">(comma separated)</span></label>
+                    <input id="note-tags" name="tags" maxlength="820" placeholder="research, project">
+                    <div class="note-form-actions">
+                      <button class="button button-primary" type="submit" id="save-note">Save note</button>
+                      <button class="button button-secondary" type="button" id="cancel-note-edit" hidden>Cancel edit</button>
+                      <button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="note-form">✨ AI Write / Improve</button>
+                    </div>
+                  </form>
+                </article>
+                <article class="panel-card note-library">
+                  <div class="panel-heading"><div><p class="eyebrow">SAVED LOCALLY</p><h2>Your notes</h2></div></div>
+                  <label for="note-search">Search notes</label>
+                  <input id="note-search" type="search" placeholder="Search title or text">
+                  <div id="note-list" class="note-list" aria-live="polite">
+                    <p class="muted">Loading notes…</p>
+                  </div>
+                </article>
+              </section>
+            </div>
+          </details>
+          <footer class="footer"><span>MARDA · LOCAL BY DESIGN</span><span>Notes stay on this computer</span></footer>
+        </main>
+        <main id="tasks-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL PRODUCTIVITY</p>
+              <h2>Tasks</h2>
+              <p class="muted small">Manage personal tasks, priorities, recurrence, and project links.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-open-copilot="1">✨ Create with AI</button>
+          </section>
+          <section class="knowledge-layout">
+            <article class="panel-card task-editor">
+              <div class="panel-heading"><div><p class="eyebrow">PERSONAL WORK</p><h2 id="task-form-heading">Create a task</h2></div></div>
+              <form id="workspace-task-form">
+                <label for="workspace-task-title">Title</label>
+                <input id="workspace-task-title" name="title" maxlength="200" required>
+                <label for="workspace-task-description">Description</label>
+                <textarea id="workspace-task-description" name="description" maxlength="10000" rows="4"></textarea>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="workspace-task-priority">Priority</label>
+                    <select id="workspace-task-priority" name="priority">
+                      <option value="normal">Normal</option>
+                      <option value="high">High</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="workspace-task-project">Project (optional)</label>
+                    <select id="workspace-task-project">
+                      <option value="">No project</option>
+                    </select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="workspace-task-progress">Progress (%)</label>
+                    <input id="workspace-task-progress" type="number" min="0" max="100" value="0" required>
+                  </div>
+                  <div class="marda-field">
+                    <label for="workspace-task-recurrence">Repeats</label>
+                    <select id="workspace-task-recurrence">
+                      <option value="">Does not repeat</option>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly">Monthly</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="marda-field">
+                  <label for="workspace-task-due">Due date and time (optional)</label>
+                  <input id="workspace-task-due" name="due_at" type="datetime-local">
+                </div>
+                <details class="pi-details">
+                  <summary>Categories, Parent Task &amp; Dependencies</summary>
+                  <div class="compact-form">
+                    <label for="workspace-task-categories">Categories <span class="muted">(select multiple)</span></label>
+                    <select id="workspace-task-categories" multiple size="3"></select>
+                    <label for="workspace-task-parent">Parent task <span class="muted">(optional)</span></label>
+                    <select id="workspace-task-parent">
+                      <option value="">No parent</option>
+                    </select>
+                    <label for="workspace-task-dependencies">Depends on <span class="muted">(select multiple)</span></label>
+                    <select id="workspace-task-dependencies" multiple size="3"></select>
+                  </div>
+                </details>
+                <input id="workspace-task-timezone" type="hidden">
+                <p id="workspace-task-timezone-note" class="muted task-timezone-note" hidden></p>
+                <div class="note-form-actions">
+                  <button class="button button-primary" type="submit" id="save-workspace-task">Save task</button>
+                  <button class="button button-secondary" type="button" id="cancel-workspace-task-edit" hidden>Cancel edit</button>
+                  <button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="workspace-task-form">✨ AI Draft Task</button>
+                </div>
+              </form>
+            </article>
+            <article class="panel-card task-library">
+              <div class="panel-heading">
+                <div><p class="eyebrow">SAVED LOCALLY</p><h2>Your tasks</h2></div>
+                <button id="workspace-tasks-clear-done-btn" class="button button-secondary sh-btn-sm" type="button">Clear Completed</button>
+              </div>
+              <label for="workspace-task-search">Search tasks</label>
+              <input id="workspace-task-search" type="search" placeholder="Search title or description">
+              <div id="workspace-task-list" class="note-list" aria-live="polite">
+                <p class="muted">Loading tasks…</p>
+              </div>
+            </article>
+          </section>
+          <details class="marda-tech-drawer">
+            <summary>Manage Task Projects &amp; Categories</summary>
+            <div class="marda-tech-drawer-body">
+              <section class="workspace-management">
+                <article class="panel-card">
+                  <div class="panel-heading"><div><p class="eyebrow">PROJECTS</p><h2>Personal projects</h2></div></div>
+                  <form id="workspace-project-form" class="compact-form">
+                    <label for="workspace-project-name">Project name</label>
+                    <input id="workspace-project-name" maxlength="200" required>
+                    <label for="workspace-project-description">Description</label>
+                    <input id="workspace-project-description" maxlength="10000">
+                    <button id="save-workspace-project" class="button button-primary" type="submit">Create project</button>
+                    <button id="cancel-workspace-project-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+                  </form>
+                  <div id="workspace-project-list" class="management-list" aria-live="polite"></div>
+                </article>
+                <article class="panel-card">
+                  <div class="panel-heading"><div><p class="eyebrow">CATEGORIES</p><h2>Task categories</h2></div></div>
+                  <form id="workspace-category-form" class="compact-form">
+                    <label for="workspace-category-name">Category name</label>
+                    <input id="workspace-category-name" maxlength="80" required>
+                    <button id="save-workspace-category" class="button button-primary" type="submit">Create category</button>
+                    <button id="cancel-workspace-category-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+                  </form>
+                  <div id="workspace-category-list" class="management-list" aria-live="polite"></div>
+                </article>
+              </section>
+            </div>
+          </details>
+          <footer class="footer"><span>MARDA · LOCAL BY DESIGN</span><span>Tasks stay on this computer</span></footer>
+        </main>
+        <main id="calendar-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL CALENDAR</p>
+              <h2>Events</h2>
+              <p class="muted small">Local SQLite calendar with schedule alarms and optional Google Calendar sync.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-open-copilot="1">✨ Plan with AI</button>
+          </section>
+          <section class="knowledge-layout">
+            <article class="panel-card task-editor">
+              <div class="panel-heading"><div><p class="eyebrow">PERSONAL SCHEDULE</p><h2 id="calendar-event-form-heading">Create an event</h2></div></div>
+              <form id="calendar-event-form">
+                <label for="calendar-event-title">Title</label>
+                <input id="calendar-event-title" maxlength="200" required>
+                <label for="calendar-event-description">Description</label>
+                <textarea id="calendar-event-description" maxlength="10000" rows="3"></textarea>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="calendar-event-start">Starts</label>
+                    <input id="calendar-event-start" type="datetime-local" required>
+                  </div>
+                  <div class="marda-field">
+                    <label for="calendar-event-end">Ends</label>
+                    <input id="calendar-event-end" type="datetime-local" required>
+                  </div>
+                </div>
+                <label for="calendar-event-timezone">Timezone</label>
+                <input id="calendar-event-timezone" readonly required>
+                <div class="note-form-actions">
+                  <button class="button button-primary" type="submit" id="save-calendar-event">Save event</button>
+                  <button class="button button-secondary" type="button" id="cancel-calendar-event-edit" hidden>Cancel edit</button>
+                  <button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="calendar-event-form">✨ AI Draft Event</button>
+                </div>
+              </form>
+            </article>
+            <article class="panel-card task-library">
+              <div class="panel-heading"><div><p class="eyebrow">NEXT 30 DAYS</p><h2>Upcoming events</h2></div></div>
+              <div id="calendar-event-list" class="note-list" aria-live="polite">
+                <p class="muted">Loading events…</p>
+              </div>
+            </article>
+          </section>
+          <section class="panel-card">
+            <div class="panel-heading"><div><p class="eyebrow">EXTERNAL CALENDAR ADAPTER</p><h2>Google Calendar Sync</h2></div></div>
+            <div id="pi-cal-sync-status" class="pi-stack"></div>
+            <form id="pi-cal-connect-form" class="pi-row">
+              <input id="pi-cal-token" type="password" autocomplete="off" placeholder="Authorized Google Calendar OAuth access token" required>
+              <button class="button button-primary" type="submit">Verify &amp; Connect</button>
+              <button id="pi-cal-pull-btn" class="button button-secondary" type="button">Pull External Events</button>
+            </form>
+          </section>
+          <footer class="footer"><span>MARDA · LOCAL BY DESIGN</span><span>Calendar events stay on this computer</span></footer>
+        </main>
+        <main id="reminders-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL PRODUCTIVITY</p>
+              <h2>Reminders</h2>
+              <p class="muted small">Scheduled reminders with live alarm rings while MARDA is running.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-open-copilot="1">✨ Remind with AI</button>
+          </section>
+          <section class="knowledge-layout">
+            <article class="panel-card task-editor">
+              <div class="panel-heading"><div><p class="eyebrow">SCHEDULED ALERT</p><h2 id="reminder-form-heading">Create a reminder</h2></div></div>
+              <form id="reminder-form">
+                <label for="reminder-title">Title</label>
+                <input id="reminder-title" maxlength="200" required>
+                <label for="reminder-description">Details</label>
+                <textarea id="reminder-description" maxlength="10000" rows="3"></textarea>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="reminder-scheduled-at">Remind me at</label>
+                    <input id="reminder-scheduled-at" type="datetime-local" required>
+                  </div>
+                  <div class="marda-field">
+                    <label for="reminder-recurrence">Repeat</label>
+                    <select id="reminder-recurrence">
+                      <option value="">Does not repeat</option>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly">Monthly</option>
+                    </select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="reminder-task">Link to task</label>
+                    <select id="reminder-task"><option value="">No task</option></select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="reminder-event">Link to event</label>
+                    <select id="reminder-event"><option value="">No event</option></select>
+                  </div>
+                </div>
+                <label for="reminder-timezone">Timezone</label>
+                <input id="reminder-timezone" readonly required>
+                <div class="note-form-actions">
+                  <button class="button button-primary" type="submit" id="save-reminder">Save reminder</button>
+                  <button class="button button-secondary" type="button" id="cancel-reminder-edit" hidden>Cancel edit</button>
+                  <button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="reminder-form">✨ AI Draft Reminder</button>
+                </div>
+              </form>
+            </article>
+            <article class="panel-card task-library">
+              <div class="panel-heading"><div><p class="eyebrow">SCHEDULE &amp; HISTORY</p><h2>Your reminders</h2></div></div>
+              <div id="reminder-list" class="note-list" aria-live="polite">
+                <p class="muted">Loading reminders…</p>
+              </div>
+            </article>
+          </section>
+          <footer class="footer"><span>MARDA · LOCAL BY DESIGN</span><span>Alarms active while MARDA is running</span></footer>
+        </main>
+        <main id="assistant-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">CENTRAL AGENT</p>
+              <h2>AI Assistant &amp; Planning Commands</h2>
+              <p class="muted small">Ask MARDA to plan your day, compare research, or manage projects and tools.</p>
+            </div>
+          </section>
+          <section class="panel-card">
+            <div class="sh-quick-prompts">
+              <button class="sh-pill" type="button" data-pi-prompt="Plan my work for tomorrow.">Plan my work for tomorrow</button>
+              <button class="sh-pill" type="button" data-pi-prompt="Show tasks overdue this week.">Show tasks overdue this week</button>
+              <button class="sh-pill" type="button" data-pi-prompt="Prepare a weekly review.">Prepare a weekly review</button>
+              <button class="sh-pill" type="button" data-pi-prompt="Find three promising research directions and compare the evidence.">Compare 3 research directions</button>
+              <button class="sh-pill" type="button" data-pi-prompt="Review my current commitments and suggest priorities.">Review commitments</button>
+            </div>
+            <div id="pi-chat-log" class="pi-chat-log"></div>
+            <form id="pi-chat-form" class="pi-row">
+              <input id="pi-chat-input" placeholder="Ask MARDA to plan, analyze research, create a milestone plan, move a task, or answer questions..." required>
+              <button class="button button-primary" type="submit">Send</button>
+            </form>
+          </section>
+        </main>
+
+        <main id="research-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">INTELLIGENCE</p>
+              <h2>Research &amp; Trend Analysis</h2>
+              <p class="muted small">Monitor arXiv/RSS feeds, save papers to Knowledge Library, compare evidence, and review signals with Facts separated from Interpretation.</p>
+            </div>
+            <div class="pi-row">
+              <button class="button button-secondary" type="button" data-open-copilot="1">✨ Research with AI</button>
+              <button id="pi-research-fetch-all" class="button button-secondary" type="button">Fetch All Sources</button>
+              <button id="pi-trends-analyze" class="button button-primary" type="button">Run Trend Analysis</button>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">MONITORED SOURCES</p><h2>arXiv &amp; RSS Feeds</h2></div></div>
+              <form id="pi-research-source-form" class="compact-form">
+                <div class="pi-row">
+                  <select id="pi-src-kind"><option value="arxiv">arXiv Query</option><option value="rss">RSS / Atom URL</option></select>
+                  <input id="pi-src-label" placeholder="Label (e.g. Biomedical Sensors)" required>
+                </div>
+                <input id="pi-src-target" placeholder="e.g. all:wearable+biomedical+sensor OR https://..." required>
+                <input id="pi-src-topic" placeholder="Topic tag">
+                <div class="pi-row">
+                  <button class="button button-primary" type="submit">Add Source</button>
+                  <button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="pi-research-source-form">✨ AI Suggest Query</button>
+                </div>
+              </form>
+              <div id="pi-research-sources" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">EVIDENCE-LINKED</p><h2>Trends &amp; 3-Direction Comparison</h2></div></div>
+              <div class="pi-row">
+                <input id="pi-compare-topic" placeholder="Topic to compare (optional)">
+                <button id="pi-research-compare-btn" class="button button-secondary" type="button">Compare 3 Directions</button>
+              </div>
+              <div id="pi-compare-output" class="pi-stack"></div>
+              <div id="pi-trends-output" class="pi-stack"></div>
+            </article>
+          </section>
+        </main>
+
+        <main id="projects-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">WORKSPACE</p>
+              <h2>Projects, Milestones &amp; Explained Suggestions</h2>
+              <p class="muted small">Manage project goals, milestones, decisions, tasks and research links. MARDA explains why an item is relevant and awaits your decision.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-open-copilot="1">✨ Create with AI</button>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">CREATE PROJECT</p><h2>New Project</h2></div></div>
+              <form id="pi-project-form" class="compact-form">
+                <label for="pi-proj-name">Name</label>
+                <input id="pi-proj-name" required>
+                <label for="pi-proj-desc">Description</label>
+                <textarea id="pi-proj-desc" rows="2"></textarea>
+                <label for="pi-proj-goals">Goals (semicolon separated)</label>
+                <input id="pi-proj-goals" placeholder="Validate prototype; Publish benchmark">
+                <div class="pi-row">
+                  <select id="pi-proj-priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select>
+                  <select id="pi-proj-stage"><option value="idea">Idea</option><option value="planning" selected>Planning</option><option value="in_progress">In progress</option><option value="on_hold">On hold</option><option value="completed">Completed</option></select>
+                  <input id="pi-proj-deadline" type="date">
+                </div>
+                <button class="button button-primary" type="submit">Create Project</button>
+                <div class="marda-ai-write-box"><button class="button button-secondary marda-ai-write-trigger" type="button" data-ai-write-form="pi-project-form">✨ AI Draft Project &amp; Goals</button></div>
+              </form>
+              <div class="panel-heading"><div><p class="eyebrow">ACTIVE PROJECTS</p><h2>Portfolio</h2></div></div>
+              <div id="pi-projects-list" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">PROJECT WORKSPACE</p><h2>Details, Milestones &amp; Decisions</h2></div></div>
+              <div id="pi-project-detail" class="pi-stack"><p class="muted small">Select a project on the left to inspect milestones, tasks and decisions.</p></div>
+              <div class="panel-heading"><div><p class="eyebrow">RELEVANCE SUGGESTIONS</p><h2>Suggested Knowledge Links</h2></div></div>
+              <div id="pi-project-suggestions" class="pi-stack"></div>
+            </article>
+          </section>
+        </main>
+
+        <main id="planner-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">TIME ALLOCATION</p>
+              <h2>Daily, Weekly &amp; Monthly Planner</h2>
+              <p class="muted small">Recommended focus schedules place blocks only into free time and require approval before creating calendar events.</p>
+            </div>
+            <div class="pi-row">
+              <button class="button button-secondary" type="button" data-open-copilot="1">✨ Plan with AI</button>
+              <div class="pi-tabs">
+                <button class="pi-tab active" type="button" data-pi-planner-tab="daily">Daily</button>
+                <button class="pi-tab" type="button" data-pi-planner-tab="weekly">Weekly</button>
+                <button class="pi-tab" type="button" data-pi-planner-tab="monthly">Monthly</button>
+              </div>
+            </div>
+          </section>
+          <div id="pi-planner-alarm-strip" class="marda-planner-alarm-strip"></div>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="marda-planner-controls">
+                <div class="marda-field marda-field-grow">
+                  <label for="pi-plan-date">Plan Date</label>
+                  <input id="pi-plan-date" type="date">
+                </div>
+                <button id="pi-plan-day-btn" class="button button-primary" type="button">Propose Day Schedule</button>
+              </div>
+              <div class="marda-planner-controls marda-planner-controls-project">
+                <div class="marda-field marda-field-grow">
+                  <label for="pi-alloc-project">Project</label>
+                  <select id="pi-alloc-project"></select>
+                </div>
+                <div class="marda-field marda-field-hours">
+                  <label for="pi-alloc-hours">Hours</label>
+                  <input id="pi-alloc-hours" type="number" min="1" max="20" value="3">
+                </div>
+                <button id="pi-alloc-btn" class="button button-secondary" type="button">Propose Project Time</button>
+              </div>
+              <div id="pi-planner-proposals" class="pi-stack"></div>
+              <div id="pi-planner-view" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">ATTENTION NEEDED</p><h2>Overdue Tasks</h2></div></div>
+              <div id="pi-planner-overdue" class="pi-stack"></div>
+            </article>
+          </section>
+        </main>
+
+        <main id="notifications-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">UNIFIED NOTIFICATION CENTRE</p>
+              <h2>Windows &amp; MARDA Notifications</h2>
+              <p class="muted small">Acquires real Windows notifications via UserNotificationListener alongside Social Hub, reminders, routines, and triage rules.</p>
+            </div>
+            <div class="pi-row">
+              <button class="button button-secondary" type="button" data-open-copilot="1">✨ Remind with AI</button>
+              <button id="pi-notif-sync-win" class="button button-primary" type="button">Sync Windows</button>
+              <button id="pi-notif-req-access" class="button button-secondary" type="button">Request Access</button>
+              <button id="pi-notif-toggle-win" class="button button-secondary" type="button">Pause Listener</button>
+              <button id="pi-notif-read-all" class="button button-secondary" type="button">Mark all read</button>
+              <button id="pi-notif-clear-read" class="button button-secondary" type="button">Clear Read</button>
+              <button id="pi-notif-clear-all" class="button button-secondary" type="button">Clear All</button>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">WINDOWS ACQUISITION</p><h2>Listener Permission &amp; App Rules</h2></div></div>
+              <div id="pi-notif-listener-status" class="pi-stack"></div>
+              <form id="pi-notif-rule-form" class="compact-form">
+                <label for="pi-nr-app">App Rule Pattern (e.g. Telegram, Outlook, Code)</label>
+                <input id="pi-nr-app" placeholder="Visual Studio Code" required>
+                <div class="pi-row">
+                  <select id="pi-nr-cat">
+                    <option value="">Auto-classify category</option>
+                    <option value="personal_communication">Personal communication</option>
+                    <option value="work_academic">Work &amp; academic</option>
+                    <option value="research_publications">Research &amp; publications</option>
+                    <option value="social_media">Social media</option>
+                    <option value="calendar_meetings">Calendar &amp; meetings</option>
+                    <option value="reminders_tasks">Reminders &amp; tasks</option>
+                    <option value="finance_transactions">Finance &amp; transactions</option>
+                    <option value="system_security">System &amp; security</option>
+                    <option value="news_information">News &amp; information</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <select id="pi-nr-prio">
+                    <option value="">Auto priority</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="normal">Normal</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div class="pi-row">
+                  <label class="sh-check-inline"><input id="pi-nr-muted" type="checkbox"> Mute app</label>
+                  <label class="sh-check-inline"><input id="pi-nr-auto-archive" type="checkbox"> Auto-archive</label>
+                </div>
+                <button class="button button-secondary" type="submit">Save App Rule</button>
+              </form>
+              <div id="pi-notif-rules-list" class="pi-stack"></div>
+              <details class="pi-details">
+                <summary>Manual Alert Triage Test</summary>
+                <form id="pi-desktop-notif-form" class="compact-form">
+                  <label for="pi-dn-app">Source App</label>
+                  <input id="pi-dn-app" value="Outlook" required>
+                  <label for="pi-dn-title">Notification Title</label>
+                  <input id="pi-dn-title" placeholder="e.g. Grant deadline tomorrow 17:00" required>
+                  <label for="pi-dn-body">Body</label>
+                  <textarea id="pi-dn-body" rows="2"></textarea>
+                  <button class="button button-primary" type="submit">Classify &amp; Propose Reminder</button>
+                </form>
+              </details>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">UNIFIED STREAM &amp; FILTERS</p><h2>Inbox &amp; Intelligence Summary</h2></div></div>
+              <div id="pi-notif-summary" class="pi-stack"></div>
+              <div class="compact-form">
+                <div class="pi-row">
+                  <input id="pi-nf-search" type="search" placeholder="Search notifications...">
+                  <input id="pi-nf-app" placeholder="Filter by app...">
+                </div>
+                <div class="pi-row">
+                  <select id="pi-nf-cat">
+                    <option value="">All categories</option>
+                    <option value="personal_communication">Personal communication</option>
+                    <option value="work_academic">Work &amp; academic</option>
+                    <option value="research_publications">Research &amp; publications</option>
+                    <option value="social_media">Social media</option>
+                    <option value="calendar_meetings">Calendar &amp; meetings</option>
+                    <option value="reminders_tasks">Reminders &amp; tasks</option>
+                    <option value="finance_transactions">Finance &amp; transactions</option>
+                    <option value="system_security">System &amp; security</option>
+                    <option value="news_information">News &amp; information</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <select id="pi-nf-prio">
+                    <option value="">All priorities</option>
+                    <option value="critical">Critical / Urgent</option>
+                    <option value="high">High</option>
+                    <option value="normal">Normal</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div class="pi-row">
+                  <label class="sh-check-inline"><input id="pi-nf-unread" type="checkbox"> Unread only</label>
+                  <label class="sh-check-inline"><input id="pi-nf-reply" type="checkbox"> Needs response</label>
+                  <label class="sh-check-inline"><input id="pi-nf-group" type="checkbox"> Group by app</label>
+                  <label class="sh-check-inline"><input id="pi-nf-archived" type="checkbox"> Show archived</label>
+                  <button id="pi-nf-apply" class="button button-secondary" type="button">Filter</button>
+                </div>
+              </div>
+              <div id="pi-notifications-list" class="pi-stack"></div>
+            </article>
+          </section>
+        </main>
+
+        <main id="desktop-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">WINDOWS &amp; BROWSER CONTROL</p>
+              <h2>Desktop Windows, Chrome &amp; Files</h2>
+              <p class="muted small">Launch and control real external Windows apps (Chrome, Notepad, File Explorer) in their own native windows — never embedded inside MARDA.</p>
+            </div>
+            <div class="pi-row">
+              <button id="pi-win-open-chrome" class="button button-secondary" type="button">Launch Chrome</button>
+              <button id="pi-win-open-notepad" class="button button-secondary" type="button">Open Notepad</button>
+              <button id="pi-win-open-explorer" class="button button-secondary" type="button">Open File Explorer</button>
+              <button id="pi-win-open-bluetooth" class="button button-secondary" type="button">Open Bluetooth</button>
+              <button id="pi-win-screenshot" class="button button-primary" type="button">Take Screenshot</button>
+              <button id="pi-win-refresh" class="button button-secondary" type="button">Refresh Windows</button>
+              <button id="pi-win-close-all" class="button button-secondary" type="button">Close All External Apps</button>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">WINDOWS SESSION</p><h2>Running Windows &amp; System</h2></div></div>
+              <div id="pi-desktop-sys" class="pi-stack"></div>
+              <div id="pi-desktop-windows" class="pi-stack"></div>
+              <form id="pi-file-search-form" class="compact-form">
+                <label for="pi-file-query">Search Permitted Folders &amp; Files</label>
+                <div class="pi-row">
+                  <input id="pi-file-query" placeholder="e.g. research or MADA" required>
+                  <button class="button button-secondary" type="submit">Find</button>
+                </div>
+              </form>
+              <div id="pi-file-results" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">SCREENSHOT &amp; CAPTURE</p><h2>Latest Screenshot</h2></div></div>
+              <div id="pi-screenshot-preview" class="pi-stack"><p class="muted small">Click Take Screenshot or ask MARDA by voice.</p></div>
+            </article>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">LIVE BROWSER</p><h2>External Chrome DevTools &amp; Search</h2></div>
+                <div class="pi-row">
+                  <button id="pi-chrome-back" class="button button-secondary" type="button">Back</button>
+                  <button id="pi-chrome-forward" class="button button-secondary" type="button">Forward</button>
+                  <button id="pi-chrome-read-page" class="button button-secondary" type="button">Read Active Page</button>
+                </div>
+              </div>
+              <form id="pi-chrome-search-form" class="compact-form">
+                <div class="pi-row">
+                  <input id="pi-chrome-search-q" placeholder="Search Google in Chrome..." required>
+                  <button class="button button-secondary" type="submit">Google Search</button>
+                </div>
+              </form>
+              <div id="pi-chrome-status" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">PAGE SUMMARIZER</p><h2>Inspect URL &amp; Save</h2></div></div>
+              <form id="pi-inspect-url-form" class="compact-form">
+                <label for="pi-inspect-url">Page URL</label>
+                <input id="pi-inspect-url" type="url" placeholder="https://example.org/article" required>
+                <label class="sh-check-inline"><input id="pi-inspect-save" type="checkbox" checked> Save summary to Knowledge Library</label>
+                <label class="sh-check-inline"><input id="pi-inspect-task" type="checkbox" checked> Propose follow-up task (requires approval)</label>
+                <button class="button button-primary" type="submit">Inspect Page</button>
+              </form>
+              <div id="pi-inspect-result" class="pi-stack"></div>
+            </article>
+          </section>
+          <section class="panel-card">
+            <div class="panel-heading">
+              <div><p class="eyebrow">WIRELESS DEVICES</p><h2>Bluetooth Devices &amp; Pairing</h2></div>
+              <div class="pi-row">
+                <button id="pi-bt-on" class="button button-secondary" type="button">Turn On</button>
+                <button id="pi-bt-off" class="button button-secondary" type="button">Turn Off</button>
+                <button id="pi-bt-open" class="button button-secondary" type="button">Open Settings</button>
+                <button id="pi-bt-scan" class="button button-primary" type="button">Scan Nearby</button>
+              </div>
+            </div>
+            <div id="pi-bluetooth-status" class="pi-stack"></div>
+            <div id="pi-bluetooth-devices" class="pi-stack"></div>
+          </section>
+          <section class="section-heading">
+            <div><p class="eyebrow">DESKTOP UTILITIES &amp; HARDWARE</p><h2>System Monitor, Media, Clipboard, Shelf &amp; Image Converter</h2></div>
+          </section>
+          <section class="marda-live-dashboard-grid">
+            <div id="marda-dt-system-media" class="mn-surface"><p class="muted small">Loading hardware &amp; media controls…</p></div>
+            <div id="marda-dt-clipboard-tools" class="mn-surface"><p class="muted small">Loading clipboard, drop shelf &amp; image converter…</p></div>
+          </section>
+        </main>
+
+        <main id="security-content" class="content" hidden>
+          <section class="section-heading sec-hero-head">
+            <div>
+              <p class="eyebrow">PRIVACY · INTRUSION · SELF-DEFENSE</p>
+              <h2>🛡️ Security &amp; Activity Guard</h2>
+              <p class="muted small">Tracks Windows logins, unlocks, opened apps, and social media activity in real time. Captures screenshots <strong>only</strong> on suspicious activity and defends MARDA and your laptop against malware, persistence, and prompt-injection threats.</p>
+            </div>
+            <div class="sec-hero-actions">
+              <span id="sec-posture-pill" class="sec-posture-pill sec-posture-good">Protected · 100/100</span>
+              <button id="sec-away-toggle" class="button button-primary" type="button">🛡️ Arm Away / Watch Mode</button>
+              <button id="sec-scan-btn" class="button button-secondary" type="button">🔍 Scan Now</button>
+              <button id="sec-defender-scan-btn" class="button button-secondary" type="button">🛡️ Defender Quick Scan</button>
+              <button id="sec-lock-marda-btn" class="button button-secondary" type="button">🔒 Lock MARDA</button>
+            </div>
+          </section>
+
+          <section class="sec-kpi-grid" aria-label="Security KPIs">
+            <article class="sec-kpi-card sec-kpi-rose">
+              <span class="sec-kpi-label">OPEN ALERTS</span>
+              <strong id="sec-kpi-alerts" class="sec-kpi-value">0</strong>
+              <small id="sec-kpi-alerts-sub" class="muted">No active threats</small>
+            </article>
+            <article class="sec-kpi-card sec-kpi-emerald">
+              <span class="sec-kpi-label">DEFENDER &amp; FIREWALL</span>
+              <strong id="sec-kpi-defender" class="sec-kpi-value">Checking…</strong>
+              <small id="sec-kpi-defender-sub" class="muted">Real-time AV &amp; Firewall</small>
+            </article>
+            <article class="sec-kpi-card sec-kpi-indigo">
+              <span class="sec-kpi-label">LOGINS &amp; UNLOCKS (24H)</span>
+              <strong id="sec-kpi-logins" class="sec-kpi-value">0</strong>
+              <small class="muted">Windows &amp; MARDA sessions</small>
+            </article>
+            <article class="sec-kpi-card sec-kpi-amber">
+              <span class="sec-kpi-label">APPS &amp; SOCIAL (24H)</span>
+              <strong id="sec-kpi-apps" class="sec-kpi-value">0 / 0</strong>
+              <small id="sec-kpi-apps-sub" class="muted">Apps opened · Social media</small>
+            </article>
+          </section>
+
+          <section class="card sec-panel">
+            <div class="sec-panel-head">
+              <div>
+                <h3>🚨 Suspicious Alerts &amp; Evidence Screenshots</h3>
+                <p class="muted small">Evidence screenshots are captured strictly when a suspicious rule triggers (never during normal work).</p>
+              </div>
+              <div class="sec-row-actions">
+                <span id="sec-evidence-count" class="sec-mini-badge">0 screenshots</span>
+                <button id="sec-clear-resolved-btn" class="button button-secondary button-sm" type="button">Clear Resolved</button>
+                <button id="sec-purge-evidence-btn" class="button button-secondary button-sm" type="button">🗑 Purge Screenshots</button>
+              </div>
+            </div>
+            <div id="sec-alerts-list" class="sec-alerts-list">
+              <p class="muted small">No suspicious alerts recorded.</p>
+            </div>
+          </section>
+
+          <section class="card sec-panel">
+            <div class="sec-panel-head">
+              <div>
+                <h3>📋 Laptop Login, App &amp; Social Activity History</h3>
+                <p class="muted small">Continuous timeline of who unlocked/used your laptop, opened apps, and accessed social media while the laptop is running.</p>
+              </div>
+              <div class="sec-row-actions">
+                <input id="sec-activity-search" class="sec-search-input" type="search" placeholder="Search app, title, platform…">
+                <button id="sec-activity-refresh-btn" class="button button-secondary button-sm" type="button">Refresh</button>
+                <button id="sec-activity-clear-btn" class="button button-secondary button-sm" type="button">🗑 Clear History</button>
+              </div>
+            </div>
+            <div class="sec-filter-row" role="tablist" aria-label="Activity filters">
+              <button class="sec-filter-pill active" type="button" data-sec-filter="all">All Activity</button>
+              <button class="sec-filter-pill" type="button" data-sec-filter="login">Logins &amp; Unlocks</button>
+              <button class="sec-filter-pill" type="button" data-sec-filter="app">Apps Opened</button>
+              <button class="sec-filter-pill" type="button" data-sec-filter="social">Social Media</button>
+              <button class="sec-filter-pill sec-filter-danger" type="button" data-sec-filter="suspicious">Suspicious Only</button>
+            </div>
+            <div id="sec-activity-list" class="sec-activity-list">
+              <p class="muted small">Loading activity history…</p>
+            </div>
+          </section>
+
+          <section class="sec-two-col">
+            <article class="card sec-panel">
+              <div class="sec-panel-head">
+                <div>
+                  <h3>🔐 Self-Defense, Integrity &amp; Startup</h3>
+                  <p class="muted small">Detects modified MARDA security files, new Windows startup persistence entries, and active guardrails.</p>
+                </div>
+                <button id="sec-accept-baselines-btn" class="button button-secondary button-sm" type="button">Accept Current Baselines</button>
+              </div>
+              <div id="sec-integrity-box" class="sec-sub-box"><p class="muted small">Loading integrity status…</p></div>
+              <div id="sec-startup-box" class="sec-sub-box"><p class="muted small">Loading startup entries…</p></div>
+              <div id="sec-guardrails-box" class="sec-guardrail-pills"></div>
+            </article>
+
+            <article class="card sec-panel">
+              <div class="sec-panel-head">
+                <div>
+                  <h3>⚙️ Privacy &amp; Guardrail Settings</h3>
+                  <p class="muted small">Tune alerting, off-hours watch, and retention without slowing down your laptop.</p>
+                </div>
+              </div>
+              <form id="sec-settings-form" class="sec-settings-form">
+                <label class="sec-check"><input type="checkbox" id="sec-set-enabled"> Enable Security &amp; Activity Guard</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-screenshot"> Capture screenshot <strong>only</strong> on suspicious activity</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-sound"> Play alert chime on suspicious event</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-social"> Track &amp; alert suspicious social media activity</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-remote"> Detect untrusted remote-access tools (AnyDesk/TeamViewer/etc.)</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-malware"> Detect Temp/Downloads executables &amp; obfuscated shells</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-startup"> Watch Windows startup persistence (<code>HKCU\Run</code>)</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-integrity"> Verify MARDA core file SHA-256 integrity</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-prompt"> Prompt-Injection Shield on untrusted web/desk messages</label>
+                <label class="sec-check"><input type="checkbox" id="sec-set-dlp"> Redact API keys &amp; tokens in logs (DLP)</label>
+                <div class="sec-inline-fields">
+                  <label class="sec-check"><input type="checkbox" id="sec-set-offhours"> Off-hours Watch</label>
+                  <input id="sec-set-offstart" type="time" value="00:00" aria-label="Off hours start">
+                  <span class="muted small">to</span>
+                  <input id="sec-set-offend" type="time" value="06:00" aria-label="Off hours end">
+                </div>
+                <div class="sec-inline-fields">
+                  <label for="sec-set-retention" class="small">History &amp; screenshot retention (days)</label>
+                  <input id="sec-set-retention" type="number" min="1" max="90" value="14">
+                </div>
+                <button class="button button-primary" type="submit">Save Security Settings</button>
+              </form>
+            </article>
+          </section>
+
+          <div id="sec-lightbox" class="sec-lightbox" hidden role="dialog" aria-modal="true" aria-label="Evidence screenshot preview">
+            <div class="sec-lightbox-card">
+              <div class="sec-panel-head">
+                <strong id="sec-lightbox-title">Evidence Screenshot</strong>
+                <button id="sec-lightbox-close" class="button button-secondary button-sm" type="button">Close</button>
+              </div>
+              <img id="sec-lightbox-img" alt="Suspicious activity evidence screenshot">
+            </div>
+          </div>
+        </main>
+
+        <main id="voice-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">HANDS-FREE VOICE &amp; VISION</p>
+              <h2>Voice Assistant, Audio Devices &amp; Camera</h2>
+              <p class="muted small">Hands-free continuous voice with British neural speech, Gemini tools, and explicit camera preview.</p>
+            </div>
+            <div class="pi-stack">
+              <div class="marda-voice-badges">
+                <span id="pi-voice-mic-indicator" class="pi-badge pi-badge-warn">MIC OFF</span>
+                <span id="pi-voice-state-badge" class="pi-badge pi-badge-ok">IDLE</span>
+              </div>
+              <span id="pi-voice-state-detail" class="muted small">Click Start Voice Conversation to talk hands-free.</span>
+              <span class="muted small"><span id="pi-voice-tool-live">Tool: Idle</span> · <span id="pi-voice-speaker-state">Speaker: Idle</span></span>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">HANDS-FREE CONVERSATIONAL CONTROLS</p><h2>Continuous Voice Session &amp; Audio Devices</h2></div></div>
+              <div id="pi-voice-status" class="pi-stack"></div>
+              <div id="pi-voice-perm-status" class="muted small">Checking browser microphone permission &amp; speaker output...</div>
+              <div class="pi-row" id="pi-voice-primary-controls">
+                <button id="pi-voice-start-conv-btn" class="button button-primary" type="button">Start Voice Conversation</button>
+                <button id="pi-voice-end-conv-btn" class="button button-secondary" type="button" disabled>End Voice Conversation</button>
+                <button id="pi-voice-mute-btn" class="button button-secondary" type="button" disabled>Mute Microphone</button>
+                <button id="pi-voice-interrupt-btn" class="button button-secondary" type="button">Interrupt MARDA</button>
+                <button id="pi-voice-new-conv-btn" class="button button-secondary" type="button">New Conversation</button>
+              </div>
+              <div class="compact-form">
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="pi-voice-mic-select">Microphone</label>
+                    <select id="pi-voice-mic-select"></select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-voice-speaker-select">Speaker</label>
+                    <select id="pi-voice-speaker-select"></select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-voice-voice-select">TTS Voice</label>
+                    <select id="pi-voice-voice-select"></select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-voice-playback-mode">Audio Output</label>
+                    <select id="pi-voice-playback-mode">
+                      <option value="browser_audio" selected>Browser Audio (Chrome · Recommended)</option>
+                      <option value="server_sapi5">Windows Direct SAPI5 (SpVoice)</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="sh-check-inline"><input id="pi-voice-speak-reply" type="checkbox" checked> Speak MARDA responses (British Female Neural · offline SAPI5 fallback)</label>
+              </div>
+              <div class="pi-meter-wrap">
+                <span class="small muted">Actual Mic Activity:</span>
+                <progress id="pi-voice-level-bar" class="pi-level-bar" max="100" value="0"></progress>
+                <span id="pi-voice-level-text" class="small muted">Mic Off (0%)</span>
+              </div>
+              <div class="pi-row">
+                <audio id="pi-voice-audio-player" class="pi-audio-player" controls preload="auto"></audio>
+                <button id="pi-voice-clear-audio-btn" class="button button-secondary sh-btn-sm sh-btn-danger-soft" type="button">🗑 Clear Audio</button>
+              </div>
+              <div id="pi-voice-live-interim" class="muted small"></div>
+              <div id="pi-voice-result" class="pi-stack"></div>
+              <details class="pi-details">
+                <summary class="small muted">Optional Fallback &amp; Hardware Diagnostics</summary>
+                <div class="pi-stack">
+                  <div class="pi-row">
+                    <button id="pi-voice-ptt-btn" class="button button-secondary" type="button">Push-to-Talk (1-Turn Fallback)</button>
+                    <button id="pi-voice-test-mic-btn" class="button button-secondary" type="button">Test Microphone</button>
+                    <button id="pi-voice-test-speaker-btn" class="button button-secondary" type="button">Test Speaker</button>
+                    <button id="pi-voice-local-rec-btn" class="button button-secondary" type="button">Record 4s (Windows Mic)</button>
+                  </div>
+                  <form id="pi-voice-cmd-form" class="compact-form">
+                    <label for="pi-voice-transcript">Live Transcript / Typed Diagnostic Fallback</label>
+                    <input id="pi-voice-transcript" placeholder="Spoken utterances appear here automatically..." required>
+                    <button class="button button-secondary" type="submit">Execute Command</button>
+                  </form>
+                </div>
+              </details>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">VISIBLE EXPLICIT CAPTURE</p><h2>Laptop Camera Preview &amp; Snapshots</h2></div></div>
+              <div class="pi-row">
+                <button id="pi-cam-open" class="button button-secondary" type="button">Open Camera</button>
+                <button id="pi-cam-ask" class="button button-primary" type="button">Ask What MARDA Sees</button>
+                <button id="pi-cam-snap" class="button button-secondary" type="button" disabled>Take Picture</button>
+                <button id="pi-cam-close" class="button button-secondary" type="button" disabled>Close Camera</button>
+              </div>
+              <video id="pi-cam-video" class="pi-video-preview" autoplay playsinline muted hidden></video>
+              <canvas id="pi-cam-canvas" class="pi-hidden"></canvas>
+              <div id="pi-cam-status" class="muted small">Camera stopped (explicit activation required).</div>
+              <div id="pi-vid-studio-box" class="marda-video-studio">
+                <div class="marda-video-studio-head">
+                  <div>
+                    <p class="eyebrow">SOCIAL VIDEO STUDIO</p>
+                    <h3>Record Discussion Video (Camera + Subtitles)</h3>
+                  </div>
+                  <span id="pi-vid-rec-badge" class="pi-badge">READY</span>
+                </div>
+                <div class="pi-row">
+                  <button id="pi-vid-rec-start-btn" class="button button-primary" type="button">🎥 Record Video</button>
+                  <button id="pi-vid-rec-stop-btn" class="button button-secondary" type="button" disabled>⏹ Stop &amp; Save</button>
+                  <button id="pi-vid-srt-btn" class="button button-secondary" type="button" disabled>📝 Download .srt</button>
+                  <button id="pi-vid-clear-btn" class="button button-secondary sh-btn-danger-soft" type="button" disabled>🗑 Clear Video</button>
+                  <button id="pi-open-ai-video-studio-btn" class="button button-secondary" type="button">🎬 AI Medical-Tech Video Studio →</button>
+                </div>
+                <label class="sh-check-inline"><input id="pi-vid-burn-subs" type="checkbox" checked> Burn live conversation subtitles onto video (works with or without camera)</label>
+                <p id="pi-vid-rec-status" class="muted small">Open Camera (optional) and click Record Video to capture your live discussion with MARDA's voice and synchronized subtitles for social media.</p>
+                <div id="pi-vid-rec-preview" class="marda-vid-preview" hidden>
+                  <video id="pi-vid-rec-player" class="pi-video-preview" controls playsinline></video>
+                  <div class="pi-row">
+                    <a id="pi-vid-download-link" class="button button-primary" download="marda-conversation.webm">⬇ Download Video</a>
+                    <button id="pi-vid-forward-social-btn" class="button button-secondary" type="button">📣 Post on Social Hub</button>
+                    <button id="pi-vid-delete-btn" class="button button-secondary sh-btn-danger-soft" type="button">🗑 Delete Video</button>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-heading"><div><p class="eyebrow">LATEST CAPTURE &amp; MEDIA LIFECYCLE</p><h3>Latest Verified Capture</h3></div></div>
+              <div id="pi-media-latest-card" class="pi-stack"><p class="muted small">No active capture yet.</p></div>
+              <div class="pi-row">
+                <select id="pi-media-filter-cat" aria-label="Filter media category">
+                  <option value="saved_media" selected>Saved Media Library</option>
+                  <option value="temporary_capture">Temporary Captures</option>
+                  <option value="">All Active Media</option>
+                </select>
+                <select id="pi-media-filter-type" aria-label="Filter media type">
+                  <option value="">All Types</option>
+                  <option value="screenshot">Screenshots</option>
+                  <option value="camera_photo">Camera Photos</option>
+                </select>
+                <input id="pi-media-search" placeholder="Search captures...">
+                <button id="pi-media-clear-temp-btn" class="button button-secondary" type="button">Clear Temporary</button>
+                <button id="pi-media-clear-all-btn" class="button button-secondary sh-btn-danger-soft" type="button">🗑 Delete All Media</button>
+              </div>
+              <div id="pi-cam-gallery" class="pi-stack"></div>
+              <details class="pi-details">
+                <summary>Optional Guided Acceptance Checklist (Tests 1–10)</summary>
+                <div id="pi-voice-acceptance-card" class="pi-stack"></div>
+              </details>
+            </article>
+          </section>
+          <section>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">PERSISTENT THREADS</p><h2>Conversation History</h2></div>
+                <button id="pi-conv-delete-all-btn" class="button button-secondary" type="button">Delete All Conversations</button>
+              </div>
+              <div class="pi-row">
+                <input id="pi-conv-search" placeholder="Search conversations...">
+                <button id="pi-conv-refresh-btn" class="button button-secondary" type="button">Refresh</button>
+              </div>
+              <div id="pi-conv-list" class="pi-stack"></div>
+              <div class="panel-heading">
+                <div><p class="eyebrow">ACTIVE THREAD TRANSCRIPT</p><h3>Messages &amp; Tool Summaries</h3></div>
+                <div id="pi-conv-thread-actions" class="pi-row">
+                  <button id="pi-conv-copy-all-btn" class="marda-conv-act-btn" type="button">📋 Copy Full Thread</button>
+                  <button id="pi-conv-social-all-btn" class="marda-conv-act-btn" type="button">📣 Forward Thread to Social Post</button>
+                </div>
+              </div>
+              <div id="pi-conv-turns-view" class="pi-stack"></div>
+            </article>
+            <details id="pi-voice-audit-drawer" class="marda-tech-drawer">
+              <summary>Developer Verification &amp; Audit Log (Optional)</summary>
+              <div class="marda-tech-drawer-body">
+                <div id="pi-voice-history-list" class="pi-stack"></div>
+              </div>
+            </details>
+          </section>
+        </main>
+
+        <main id="automation-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">CONTROLLED AUTONOMY</p>
+              <h2>Approvals, Routines &amp; Schedules</h2>
+              <p class="muted small">Every consequential action pauses in the Permission Broker until approved. Edit, enable, disable or run personal routines on demand.</p>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">PERMISSION BROKER</p><h2>Pending &amp; Past Approvals</h2></div>
+                <button id="pi-approvals-clear-btn" class="button button-secondary sh-btn-sm" type="button">Clear History</button>
+              </div>
+              <div id="pi-approvals-list" class="pi-stack"></div>
+              <div class="panel-heading"><div><p class="eyebrow">AUDIT LOG</p><h2>Permission Trail</h2></div></div>
+              <div id="pi-approvals-audit" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">PROACTIVE PERSONAL AGENT</p><h2>Morning, Daily, Weekly &amp; Research Routines</h2></div></div>
+              <div id="pi-routines-list" class="pi-stack"></div>
+              <pre id="pi-routine-output" class="pi-pre"></pre>
+              <div class="panel-heading"><div><p class="eyebrow">SCHEDULER HISTORY &amp; MISFIRES</p><h2>Execution &amp; Sleep Recovery</h2></div></div>
+              <div id="pi-scheduler-history" class="pi-stack"></div>
+            </article>
+          </section>
+        </main>
+
+        <main id="settings-content" class="content" hidden>
+          <section class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL PREFERENCES</p>
+              <h2>Settings, Retention &amp; Database Backup</h2>
+              <p class="muted small">Configure timezone, working hours, retention cleanup and online SQLite backups + integrity-checked restore.</p>
+            </div>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">WORKSPACE PREFERENCES</p><h2>Schedule &amp; Retention</h2></div></div>
+              <form id="pi-settings-form" class="compact-form">
+                <label for="pi-set-tz">Default Timezone (IANA name, e.g. Asia/Kolkata or UTC)</label>
+                <input id="pi-set-tz" required>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="pi-set-work-start">Work start</label>
+                    <input id="pi-set-work-start" type="time">
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-set-work-end">Work end</label>
+                    <input id="pi-set-work-end" type="time">
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-set-temp-cap-hrs">Temp Capture Retention (hrs)</label>
+                    <input id="pi-set-temp-cap-hrs" type="number" min="1" value="24">
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-set-temp-voice-hrs">Temp Voice Retention (hrs)</label>
+                    <input id="pi-set-temp-voice-hrs" type="number" min="1" value="2">
+                  </div>
+                </div>
+                <label for="pi-set-retention">Default knowledge retention days (blank = keep forever)</label>
+                <input id="pi-set-retention" type="number" min="1">
+                <div class="marda-settings-subhead">
+                  <strong>Schedule Alarm &amp; Notification Rings</strong>
+                  <span class="muted small">Ring when scheduled focus blocks, tasks, project deadlines, or reminders begin or are about to end.</span>
+                </div>
+                <div class="pi-row">
+                  <label class="sh-check-inline"><input id="pi-set-alarm-enabled" type="checkbox" checked> Enable schedule alarm rings</label>
+                  <label class="sh-check-inline"><input id="pi-set-alarm-repeat" type="checkbox" checked> Repeat ring until dismissed</label>
+                </div>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="pi-set-alarm-sound">Ring Sound</label>
+                    <select id="pi-set-alarm-sound">
+                      <option value="chime">Chime (Warm Chord)</option>
+                      <option value="bell">Bell (Classic)</option>
+                      <option value="digital">Digital Alert</option>
+                      <option value="gentle">Gentle Pulse</option>
+                      <option value="silent">Visual Banner Only (Silent)</option>
+                    </select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="pi-set-alarm-lead-min">Ending-Soon Lead (min)</label>
+                    <input id="pi-set-alarm-lead-min" type="number" min="1" max="120" value="5">
+                  </div>
+                </div>
+                <div class="pi-row">
+                  <label class="sh-check-inline"><input id="pi-set-alarm-desktop-beep" type="checkbox" checked> Play Windows speaker chime</label>
+                  <label class="sh-check-inline"><input id="pi-set-alarm-voice" type="checkbox"> Spoken voice announcement</label>
+                </div>
+                <div class="pi-row">
+                  <button id="pi-alarm-test-btn" class="button button-secondary" type="button">Test Ring</button>
+                  <button id="pi-alarm-stop-btn" class="button button-secondary" type="button">Stop Ring</button>
+                </div>
+                <div class="marda-settings-subhead">
+                  <strong>Command Notch &amp; Utilities</strong>
+                  <span class="muted small">Configure the floating top-center Command Notch (Alt+N), weather location, theme, clipboard history, and water reminder.</span>
+                </div>
+                <div id="marda-notch-settings-mount" class="pi-stack"></div>
+                <button class="button button-primary" type="submit">Save Settings</button>
+              </form>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">RECOVERY</p><h2>SQLite Backup &amp; Restore</h2></div></div>
+              <button id="pi-backup-now" class="button button-primary" type="button">Create Verified Backup Now</button>
+              <div id="pi-backup-list" class="pi-stack"></div>
+              <hr class="sh-divider">
+              <div class="panel-heading"><div><p class="eyebrow">EVERYDAY LAUNCH</p><h3>Windows Auto-Start &amp; Seamless Login</h3></div></div>
+              <div id="pi-startup-box" class="pi-stack"><p class="muted small">Checking Windows login auto-start status…</p></div>
+              <div class="pi-row">
+                <button id="pi-startup-toggle-btn" class="button button-secondary sh-btn-sm" type="button">Enable Start at Windows Login</button>
+              </div>
+            </article>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">LOCAL &amp; CLOUD INFERENCE</p><h2>AI Provider &amp; Ollama Status</h2></div>
+                <button id="pi-ai-refresh-btn" class="button button-secondary" type="button">Check Ollama</button>
+              </div>
+              <div id="pi-ai-status-box" class="pi-stack"><p class="muted small">Loading AI provider status…</p></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">USAGE ACCOUNTING</p><h2>AI Token &amp; Cost Ledger</h2></div>
+                <button id="pi-ai-clear-usage-btn" class="button button-secondary sh-btn-sm" type="button">Clear History</button>
+              </div>
+              <div id="pi-ai-usage-summary" class="pi-stack"></div>
+              <form id="pi-ai-filter-form" class="compact-form">
+                <div class="pi-row">
+                  <input id="pi-ai-date-from" type="date" aria-label="From date">
+                  <input id="pi-ai-date-to" type="date" aria-label="To date">
+                </div>
+                <div class="pi-row">
+                  <select id="pi-ai-provider" aria-label="Filter by provider">
+                    <option value="">All providers</option>
+                    <option value="gemini">Gemini</option>
+                    <option value="ollama">Ollama</option>
+                    <option value="deterministic">Deterministic</option>
+                  </select>
+                  <input id="pi-ai-model" placeholder="Model (e.g. gemini-2.5-flash)">
+                  <select id="pi-ai-feature" aria-label="Filter by feature">
+                    <option value="">All features</option>
+                    <option value="chat">Chat</option>
+                    <option value="personal_command">Personal command</option>
+                    <option value="social_command">Social command</option>
+                  </select>
+                </div>
+                <button class="button button-secondary" type="submit">Filter Usage</button>
+              </form>
+              <div id="pi-ai-usage-list" class="pi-stack"></div>
+            </article>
+          </section>
+          <section class="pi-grid-2">
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">CURATED MEMORY</p><h2>Long-Term Memory Manager</h2></div>
+                <button id="pi-mem-clear-all-btn" class="button button-secondary" type="button">Clear All Memory</button>
+              </div>
+              <form id="pi-mem-add-form" class="compact-form">
+                <input id="pi-mem-content" placeholder="Add memory (e.g. Prefer concise IEEE paper summaries)" required>
+                <div class="pi-row">
+                  <input id="pi-mem-topic" placeholder="Topic (e.g. research)" value="general" required>
+                  <select id="pi-mem-origin" aria-label="Memory origin type">
+                    <option value="confirmed_user_fact" selected>Confirmed User Fact</option>
+                    <option value="project_decision">Project Decision</option>
+                    <option value="workflow_rule">Workflow Rule</option>
+                    <option value="ai_inference">AI Inference</option>
+                  </select>
+                  <button class="button button-primary" type="submit">Save Memory</button>
+                </div>
+              </form>
+              <div class="pi-row">
+                <input id="pi-mem-search" placeholder="Search memories or topic to forget...">
+                <button id="pi-mem-forget-topic-btn" class="button button-secondary" type="button">Forget Topic</button>
+              </div>
+              <div id="pi-mem-list" class="pi-stack"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">LIFECYCLE &amp; QUOTAS</p><h2>Storage Management</h2></div>
+                <button id="pi-st-refresh-btn" class="button button-secondary" type="button">Refresh Usage</button>
+              </div>
+              <div id="pi-storage-summary-box" class="pi-stack"><p class="muted small">Loading storage breakdown...</p></div>
+              <div class="pi-row">
+                <button id="pi-st-clear-expired" class="button button-secondary" type="button">Clean Expired Temp</button>
+                <button id="pi-st-clear-temp-cap" class="button button-secondary" type="button">Clear Temp Captures</button>
+                <button id="pi-st-clear-temp-voice" class="button button-secondary" type="button">Clear Temp Voice/TTS</button>
+              </div>
+              <div class="pi-row">
+                <button id="pi-st-clear-convs" class="button button-secondary" type="button">Delete All Conversations</button>
+                <button id="pi-st-clear-mem" class="button button-secondary" type="button">Clear All Memory</button>
+              </div>
+            </article>
+          </section>
+        </main>
+
+        <main id="social-content" class="content social-hub-root" hidden>
+          <section class="sh-topbar-card sh-topbar-compact">
+            <div class="sh-topbar-row">
+              <div class="sh-topbar-controls">
+                <select id="sh-global-platform-filter" aria-label="Filter by platform">
+                  <option value="">All platforms</option>
+                </select>
+                <select id="sh-global-account-filter" aria-label="Filter by account">
+                  <option value="">All accounts</option>
+                </select>
+                <span class="sh-counter-pill">Unread <strong id="sh-unread-counter">0</strong></span>
+                <span class="sh-counter-pill">Pending <strong id="sh-pending-counter">0</strong></span>
+              </div>
+              <div class="sh-topbar-controls">
+                <button id="sh-toggle-ai-bar" class="button button-secondary sh-btn-sm" type="button" aria-expanded="false">✨ Social AI</button>
+                <button id="sh-ai-autopost-top-btn" class="button button-secondary sh-btn-sm" type="button">✨ AI Auto-Post</button>
+                <button id="sh-sync-all-btn" class="button button-secondary sh-btn-sm" type="button">Sync all</button>
+                <button id="sh-quick-create-btn" class="button button-primary sh-btn-sm" type="button">+ New post</button>
+              </div>
+            </div>
+            <div id="sh-ai-drawer" class="sh-ai-drawer" hidden>
+              <form id="sh-ai-command-form" class="sh-ai-command-bar">
+                <input id="sh-ai-command-input" type="text" maxlength="500" placeholder="Ask MARDA Social Manager (e.g. 'Morning summary', 'Unanswered questions', 'Draft urgent replies')">
+                <button class="button button-primary sh-btn-sm" type="submit">Run</button>
+              </form>
+              <div class="sh-quick-prompts">
+                <button class="sh-chip-btn" type="button" data-ai-cmd="Give me my morning summary and filter urgent messages across all connected accounts.">Morning triage</button>
+                <button class="sh-chip-btn" type="button" data-ai-cmd="Summarize all day-long social media and Gmail messages for each connected account.">Day-long summary</button>
+                <button class="sh-chip-btn" type="button" data-ai-cmd="Find unanswered questions across all accounts.">Unanswered</button>
+                <button class="sh-chip-btn" type="button" data-ai-cmd="Show all business enquiries.">Business enquiries</button>
+                <button class="sh-chip-btn" type="button" data-ai-cmd="Draft replies to urgent messages requiring my attention.">Draft urgent replies</button>
+              </div>
+              <div id="sh-ai-command-output" class="sh-ai-output" hidden></div>
+            </div>
+          </section>
+
+          <nav class="sh-subnav sh-subnav-rail" aria-label="Social Hub sections">
+            <button class="sh-tab active" type="button" data-sh-tab="overview" data-sh-group="desk">Overview</button>
+            <button class="sh-tab" type="button" data-sh-tab="companies" data-sh-group="desk">🏢 Companies &amp; Desk</button>
+            <button class="sh-tab" type="button" data-sh-tab="inbox" data-sh-group="desk">📥 Unified Inbox</button>
+            <button class="sh-tab" type="button" data-sh-tab="accounts" data-sh-group="desk">🔗 Accounts</button>
+            <button class="sh-tab" type="button" data-sh-tab="settings" data-sh-group="desk">⚙️ Setup</button>
+            <button class="sh-tab" type="button" data-sh-tab="studio" data-sh-group="growth" hidden>✍️ Content Studio</button>
+            <button class="sh-tab" type="button" data-sh-tab="video_studio" data-sh-group="growth" hidden>🎬 AI Video Studio</button>
+            <button class="sh-tab" type="button" data-sh-tab="calendar" data-sh-group="growth" hidden>🚀 Schedule &amp; Auto-Post</button>
+            <button class="sh-tab" type="button" data-sh-tab="analytics" data-sh-group="growth" hidden>📊 Analytics</button>
+            <button class="sh-tab" type="button" data-sh-tab="insights" data-sh-group="growth" hidden>💡 Insights</button>
+            <button class="sh-tab" type="button" data-sh-tab="reports" data-sh-group="growth" hidden>📑 Reports</button>
+            <button class="sh-tab" type="button" data-sh-tab="automation" data-sh-group="growth" hidden>⚡ Rules</button>
+          </nav>
+
+          <!-- 1b. COMPANIES & CHATWOOT OMNICHANNEL DESK -->
+          <section id="sh-tab-companies" class="sh-panel" hidden>
+            <article class="panel-card cd-toolbar-card">
+              <div class="cd-toolbar-row">
+                <div class="cd-company-selector">
+                  <label for="cd-company-select" class="sr-only">Select Company</label>
+                  <select id="cd-company-select" aria-label="Select company">
+                    <option value="">All Companies</option>
+                  </select>
+                  <button id="cd-toggle-add-company-btn" class="button button-primary sh-btn-sm" type="button">+ Add Company</button>
+                  <button id="cd-sync-channels-btn" class="button button-secondary sh-btn-sm" type="button">⇄ Sync Email &amp; Social</button>
+                  <button class="button button-secondary sh-btn-sm marda-topbar-ai-btn" type="button" data-open-copilot="1">✨ Ask AI</button>
+                  <button id="cd-refresh-all-btn" class="button button-secondary sh-btn-sm" type="button">↻ Refresh</button>
+                </div>
+                <div class="sh-filter-pills" id="cd-inner-tabs" role="tablist">
+                  <button class="sh-pill active" type="button" data-cd-view="desk">Omnichannel Desk</button>
+                  <button class="sh-pill" type="button" data-cd-view="analysis">Reviews &amp; AI Analysis</button>
+                  <button class="sh-pill" type="button" data-cd-view="crm">Contacts &amp; Canned</button>
+                  <button class="sh-pill" type="button" data-cd-view="widget">Widget &amp; Social Links</button>
+                </div>
+              </div>
+              <form id="cd-add-company-form" class="compact-form cd-add-form" hidden>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="cd-new-name">Company Name</label>
+                    <input id="cd-new-name" maxlength="160" placeholder="e.g. Biomedical Horizon Networks" required>
+                  </div>
+                  <div class="marda-field">
+                    <label for="cd-new-url">Website URL</label>
+                    <input id="cd-new-url" maxlength="500" placeholder="https://example.com">
+                  </div>
+                  <div class="marda-field">
+                    <label for="cd-new-industry">Industry</label>
+                    <input id="cd-new-industry" maxlength="120" placeholder="Biomedical / SaaS / Retail">
+                  </div>
+                  <div class="marda-field">
+                    <label for="cd-new-color">Brand Color</label>
+                    <input id="cd-new-color" type="color" value="#4f46e5">
+                  </div>
+                </div>
+                <div class="marda-field">
+                  <label for="cd-new-desc">Description (used by Gemini for grounded replies &amp; analysis)</label>
+                  <textarea id="cd-new-desc" rows="2" maxlength="2000" placeholder="What the company offers, products, support policies…"></textarea>
+                </div>
+                <div class="pi-row">
+                  <button class="button button-primary sh-btn-sm" type="submit">Create Company</button>
+                  <button class="button button-secondary sh-btn-sm marda-ai-write-trigger" type="button" data-ai-write-form="cd-add-company-form">✨ AI Fill Company</button>
+                  <button id="cd-cancel-add-company-btn" class="button button-secondary sh-btn-sm" type="button">Cancel</button>
+                </div>
+              </form>
+              <div id="cd-companies-strip" class="cd-companies-strip"></div>
+              <div id="cd-company-connection-bar" class="cd-conn-bar" hidden></div>
+            </article>
+
+            <!-- Inner View 1: Chatwoot 3-Pane Omnichannel Desk -->
+            <div id="cd-view-desk" class="cd-desk-grid">
+              <article class="panel-card cd-pane cd-pane-list">
+                <div class="cd-list-filters">
+                  <div class="sh-filter-pills" id="cd-status-pills">
+                    <button class="sh-pill active" type="button" data-cd-status="open">Open</button>
+                    <button class="sh-pill" type="button" data-cd-status="pending">Pending</button>
+                    <button class="sh-pill" type="button" data-cd-status="snoozed">Snoozed</button>
+                    <button class="sh-pill" type="button" data-cd-status="resolved">Resolved</button>
+                    <button class="sh-pill" type="button" data-cd-status="all">All</button>
+                  </div>
+                  <div class="pi-row">
+                    <select id="cd-channel-filter" aria-label="Filter channel">
+                      <option value="">All channels</option>
+                      <option value="website_chat">Website Chat</option>
+                      <option value="website_review">Reviews</option>
+                      <option value="website_form">Contact Form</option>
+                      <option value="email">Email</option>
+                      <option value="social">Social</option>
+                    </select>
+                    <input id="cd-search-input" type="search" placeholder="Search tickets…">
+                  </div>
+                  <div class="pi-row">
+                    <button id="cd-clear-resolved-btn" class="note-action" type="button">Clear Resolved</button>
+                    <button id="cd-clear-all-btn" class="note-action" type="button">Clear All Tickets</button>
+                  </div>
+                </div>
+                <div id="cd-ticket-list" class="cd-ticket-list"></div>
+              </article>
+
+              <article class="panel-card cd-pane cd-pane-thread">
+                <div id="cd-thread-empty" class="sh-inbox-detail-empty">
+                  <p class="muted">Select a customer inquiry, website chat, or review to reply, add yellow internal private notes, use <code>/canned</code> templates, or draft with Gemini.</p>
+                </div>
+                <div id="cd-thread-wrap" class="cd-thread-wrap" hidden>
+                  <div id="cd-thread-head" class="cd-thread-head"></div>
+                  <div id="cd-thread-messages" class="cd-thread-messages"></div>
+                  <form id="cd-reply-form" class="cd-composer">
+                    <div class="cd-composer-top">
+                      <div class="sh-filter-pills">
+                        <button id="cd-mode-reply-btn" class="sh-pill active" type="button">Reply</button>
+                        <button id="cd-mode-note-btn" class="sh-pill cd-note-toggle" type="button">Private Note</button>
+                      </div>
+                      <div class="pi-row">
+                        <select id="cd-canned-picker" aria-label="Insert canned response">
+                          <option value="">/ Canned reply…</option>
+                        </select>
+                        <select id="cd-ai-style" aria-label="AI draft tone">
+                          <option value="professional">Professional</option>
+                          <option value="friendly">Friendly</option>
+                          <option value="empathetic">Empathetic</option>
+                          <option value="concise">Concise</option>
+                          <option value="technical">Technical</option>
+                          <option value="diplomatic">Diplomatic</option>
+                        </select>
+                        <button id="cd-ai-draft-btn" class="button button-secondary sh-btn-sm" type="button">✨ AI Draft</button>
+                      </div>
+                    </div>
+                    <textarea id="cd-reply-body" rows="3" placeholder="Type a reply to the customer, or switch to Private Note for internal-only notes…" required></textarea>
+                    <div class="pi-row">
+                      <button id="cd-reply-submit-btn" class="button button-primary sh-btn-sm" type="submit">Send Reply</button>
+                      <button id="cd-reply-send-live-btn" class="button button-secondary sh-btn-sm" type="button" hidden>🚀 Approve &amp; Send Live</button>
+                    </div>
+                  </form>
+                </div>
+              </article>
+
+              <article class="panel-card cd-pane cd-pane-crm">
+                <div class="panel-heading"><div><p class="eyebrow">CHATWOOT DETAILS</p><h3>Contact &amp; Ticket</h3></div></div>
+                <div id="cd-crm-sidebar" class="cd-crm-sidebar">
+                  <p class="muted small">Select a conversation to view contact profile, priority, status, labels, rating, and CSAT.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Inner View 2: Reviews, Website Monitor & AI Company Analysis -->
+            <div id="cd-view-analysis" class="sh-panel" hidden>
+              <div class="sh-two-col">
+                <article class="panel-card">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">WEBSITE HEALTH TRACKER</p><h2>Live Company Website Check</h2></div>
+                    <div class="pi-row">
+                      <button id="cd-check-website-btn" class="button button-primary sh-btn-sm" type="button">Check Website Now</button>
+                      <button id="cd-clear-checks-btn" class="button button-secondary sh-btn-sm" type="button">Clear Checks</button>
+                    </div>
+                  </div>
+                  <div id="cd-website-status-box" class="pi-stack"><p class="muted small">Select a company above and click Check Website Now to inspect HTTP status, latency, SSL, title, and meta description.</p></div>
+                </article>
+                <article class="panel-card">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">REVIEWS &amp; SENTIMENT</p><h2>Customer Ratings Breakdown</h2></div>
+                  </div>
+                  <div id="cd-reviews-summary-box" class="pi-stack"><p class="muted small">Select a company to view customer review ratings and sentiment.</p></div>
+                </article>
+              </div>
+              <article class="panel-card">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">OMNICHANNEL INTELLIGENCE</p><h2>Combined Customer, Website &amp; Social Media Analysis</h2></div>
+                  <button id="cd-analyze-company-btn" class="button button-primary sh-btn-sm" type="button">✨ Run Gemini Company Analysis</button>
+                </div>
+                <div id="cd-analysis-report-box" class="pi-stack"><p class="muted small">Combines customer inquiries, website reviews, live website health, and linked Social Hub accounts into one executive report.</p></div>
+              </article>
+            </div>
+
+            <!-- Inner View 3: Contacts CRM & Canned Responses -->
+            <div id="cd-view-crm" class="sh-two-col" hidden>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">CUSTOMER CRM</p><h2>Contacts</h2></div></div>
+                <input id="cd-contacts-search" type="search" placeholder="Search customer name, email, or notes…">
+                <div id="cd-contacts-list" class="sh-list"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">QUICK MACROS</p><h2>Canned Responses (/shortcode)</h2></div></div>
+                <form id="cd-canned-form" class="compact-form">
+                  <div class="marda-field-grid">
+                    <div class="marda-field">
+                      <label for="cd-canned-code">Shortcode</label>
+                      <input id="cd-canned-code" maxlength="40" placeholder="pricing" required>
+                    </div>
+                    <div class="marda-field">
+                      <label for="cd-canned-title">Title</label>
+                      <input id="cd-canned-title" maxlength="120" placeholder="Pricing Info" required>
+                    </div>
+                  </div>
+                  <label for="cd-canned-content">Template Text</label>
+                  <textarea id="cd-canned-content" rows="2" maxlength="4000" required placeholder="Hello! Here is our latest pricing overview…"></textarea>
+                  <div class="pi-row">
+                    <button class="button button-primary sh-btn-sm" type="submit">Add Canned Response</button>
+                    <button class="button button-secondary sh-btn-sm marda-ai-write-trigger" type="button" data-ai-write-form="cd-canned-form">✨ AI Write Template</button>
+                  </div>
+                </form>
+                <div id="cd-canned-list" class="sh-list"></div>
+              </article>
+            </div>
+
+            <!-- Inner View 4: Embeddable Website Widget, Simulator & Linked Social Channels -->
+            <div id="cd-view-widget" class="sh-two-col" hidden>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">CHATWOOT-STYLE EMBED</p><h2>Website Connection &amp; Chat Widget</h2></div></div>
+                <form id="cd-website-conn-form" class="compact-form">
+                  <label for="cd-conn-url-input">Company Website URL</label>
+                  <input id="cd-conn-url-input" type="url" maxlength="500" placeholder="https://yourcompany.com">
+                  <div class="pi-row">
+                    <button id="cd-conn-save-btn" class="button button-primary sh-btn-sm" type="submit">Connect &amp; Verify Website</button>
+                    <button id="cd-conn-pause-btn" class="button button-secondary sh-btn-sm" type="button">Disconnect / Pause Widget</button>
+                    <button id="cd-conn-clear-btn" class="button button-secondary sh-btn-sm" type="button">Disconnect &amp; Clear URL</button>
+                    <button id="cd-conn-rotate-btn" class="button button-secondary sh-btn-sm" type="button">Rotate Embed Token</button>
+                  </div>
+                </form>
+                <hr class="sh-divider">
+                <p class="muted small">Paste this one-line snippet before <code>&lt;/body&gt;</code> on your company website to route live customer chats, contact forms, and 1–5★ reviews straight into MARDA.</p>
+                <textarea id="cd-widget-snippet" rows="3" readonly placeholder="Select a company to generate its widget script…"></textarea>
+                <div class="pi-row">
+                  <button id="cd-copy-widget-btn" class="button button-secondary sh-btn-sm" type="button">📋 Copy Embed Snippet</button>
+                </div>
+                <hr class="sh-divider">
+                <h3>Test Widget Live (Submit Sample Inquiry / Review)</h3>
+                <form id="cd-sim-intake-form" class="compact-form">
+                  <div class="marda-field-grid">
+                    <div class="marda-field">
+                      <label for="cd-sim-channel">Channel</label>
+                      <select id="cd-sim-channel">
+                        <option value="website_review">Website Review (1–5★)</option>
+                        <option value="website_chat">Website Live Chat</option>
+                        <option value="website_form">Contact Form Inquiry</option>
+                      </select>
+                    </div>
+                    <div class="marda-field">
+                      <label for="cd-sim-rating">Star Rating (reviews)</label>
+                      <select id="cd-sim-rating">
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                      </select>
+                    </div>
+                    <div class="marda-field">
+                      <label for="cd-sim-name">Customer Name</label>
+                      <input id="cd-sim-name" placeholder="Dr. Sara Bekele" required>
+                    </div>
+                    <div class="marda-field">
+                      <label for="cd-sim-email">Customer Email</label>
+                      <input id="cd-sim-email" type="email" placeholder="sara@clinic.org">
+                    </div>
+                  </div>
+                  <label for="cd-sim-body">Message / Review</label>
+                  <textarea id="cd-sim-body" rows="2" placeholder="Interested in Biomedical Horizon Networks partnership details…" required></textarea>
+                  <div class="pi-row">
+                    <button class="button button-primary sh-btn-sm" type="submit">Send Test Message to Desk</button>
+                    <button class="button button-secondary sh-btn-sm marda-ai-write-trigger" type="button" data-ai-write-form="cd-sim-intake-form">✨ AI Sample Inquiry</button>
+                  </div>
+                </form>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">OMNICHANNEL BINDING</p><h2>Link Social Hub Accounts to Company</h2></div></div>
+                <p class="muted small">Checked accounts (Gmail, LinkedIn, Telegram, Facebook, Instagram, YouTube, etc.) will be included in this company's unified AI intelligence reports.</p>
+                <div id="cd-channel-links-checks" class="sh-check-grid"></div>
+                <div class="pi-row">
+                  <button id="cd-save-channels-btn" class="button button-primary sh-btn-sm" type="button">Save &amp; Sync Linked Accounts to Desk</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 1. OVERVIEW -->
+          <section id="sh-tab-overview" class="sh-panel">
+            <div class="sh-kpi-grid">
+              <article class="status-card"><div class="card-label">Connected Accounts</div><div id="sh-kpi-accounts" class="card-value">0 / 0</div><div class="card-foot">Authorized live vs local</div></article>
+              <article class="status-card"><div class="card-label">Simple Aggregate Audience</div><div id="sh-kpi-audience" class="card-value">—</div><div class="card-foot">Sum across accounts (not unique people)</div></article>
+              <article class="status-card"><div class="card-label">Pending Comments &amp; Unread</div><div id="sh-kpi-pending" class="card-value">0 / 0</div><div class="card-foot">Comments awaiting · Unread DMs</div></article>
+              <article class="status-card"><div class="card-label">Scheduled / Failed Posts</div><div id="sh-kpi-publishing" class="card-value">0 / 0</div><div class="card-foot">Queued vs failed publishes</div></article>
+            </div>
+            <article id="sh-digest-panel" class="panel-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">AI COMMUNICATION BRIEFING</p>
+                  <h2>Per-Account Summary &amp; Urgent Triage</h2>
+                  <p id="sh-digest-meta" class="muted small">Morning, full-day, and urgent message filtering across every connected Gmail, Telegram, WhatsApp, and social account.</p>
+                </div>
+                <div class="sh-action-row">
+                  <button id="sh-digest-morning-btn" class="sh-pill active" type="button">Morning summary</button>
+                  <button id="sh-digest-day-btn" class="sh-pill" type="button">Full-day summary</button>
+                  <button id="sh-digest-unread-btn" class="sh-pill" type="button">All unread</button>
+                  <button id="sh-digest-sync-btn" class="button button-secondary sh-btn-sm" type="button">Sync &amp; refresh</button>
+                </div>
+              </div>
+              <div id="sh-digest-accounts" class="sh-digest-grid"></div>
+            </article>
+            <details id="sh-activity-drawer" class="marda-tech-drawer">
+              <summary>Chronological Activity Stream (Click to Expand)</summary>
+              <div class="marda-tech-drawer-body">
+                <article class="panel-card">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">CHRONOLOGICAL FEED</p><h2>Recent activity</h2></div>
+                    <div class="sh-inline-filters">
+                      <select id="sh-feed-type-filter"><option value="">All activity</option><option value="comment">Comments</option><option value="direct_message">Messages</option><option value="mention">Mentions</option><option value="email">Gmail</option><option value="post">Published posts</option></select>
+                      <select id="sh-feed-priority-filter"><option value="">Any priority</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option></select>
+                      <label class="sh-check-inline"><input id="sh-feed-requires-response" type="checkbox"> Needs reply</label>
+                    </div>
+                  </div>
+                  <div id="sh-activity-feed" class="sh-list"></div>
+                </article>
+              </div>
+            </details>
+          </section>
+
+          <!-- 2. CONNECTED ACCOUNTS -->
+          <section id="sh-tab-accounts" class="sh-panel" hidden>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">PLATFORM CAPABILITY REGISTRY</p><h2>Supported platforms</h2></div></div>
+                <div id="sh-platform-registry" class="sh-list"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">AUTHORIZE OR ADD</p><h2>Connect an account</h2></div></div>
+                <div class="sh-connect-forms">
+                  <div class="sh-subcard">
+                    <h3>OAuth 2.0 Account Connection</h3>
+                    <p class="muted small">Configure client credentials in Integration Settings (or Gmail Desktop Client ID above), then start OAuth. For Gmail, Google's account chooser lets you add 6–7+ separate Gmail accounts one by one.</p>
+                    <div class="sh-inline-row">
+                      <select id="sh-oauth-connect-platform"></select>
+                      <button id="sh-start-oauth-btn" class="button button-primary sh-btn-sm" type="button">Connect via OAuth</button>
+                    </div>
+                  </div>
+                  <form id="sh-token-connect-form" class="compact-form sh-subcard">
+                    <h3>Official Access Token (Developer / Explorer Token)</h3>
+                    <p class="muted small">Connect directly with an official OAuth access token from your developer portal or Graph Explorer. Verified against the live API and encrypted at rest.</p>
+                    <label for="sh-tok-platform">Platform</label>
+                    <select id="sh-tok-platform" required></select>
+                    <label for="sh-tok-access">Access Token</label>
+                    <input id="sh-tok-access" type="password" autocomplete="off" placeholder="Paste official OAuth access token…" required>
+                    <label for="sh-tok-refresh">Refresh Token (optional)</label>
+                    <input id="sh-tok-refresh" type="password" autocomplete="new-password" placeholder="Optional refresh token">
+                    <label for="sh-tok-scopes">Granted Scopes (comma or space separated, optional)</label>
+                    <input id="sh-tok-scopes" placeholder="Leave blank to use platform defaults">
+                    <label for="sh-tok-ext-id">Page / Channel / Account ID override (optional)</label>
+                    <input id="sh-tok-ext-id" placeholder="Optional Page ID or IG Business ID">
+                    <button class="button button-primary sh-btn-sm" type="submit">Verify &amp; Connect Token</button>
+                  </form>
+                  <form id="sh-telegram-connect-form" class="compact-form sh-subcard">
+                    <h3>Telegram Bot Account (Bot API · NOT Personal Telegram)</h3>
+                    <p class="muted small">Separate BotFather integration (e.g. <code>@your_bot</code>) for bot chats and channels where the bot holds admin rights.</p>
+                    <label for="sh-tg-token">Bot Token (stored encrypted at rest)</label>
+                    <input id="sh-tg-token" type="password" autocomplete="new-password" placeholder="123456:ABC-DEF..." required>
+                    <label for="sh-tg-chat-id">Default Channel / Chat ID (optional for posting)</label>
+                    <input id="sh-tg-chat-id" placeholder="@my_channel or -100123456">
+                    <label for="sh-tg-name">Display Name (optional)</label>
+                    <input id="sh-tg-name" placeholder="My MARDA Bot">
+                    <button class="button button-primary sh-btn-sm" type="submit">Connect Telegram Bot</button>
+                  </form>
+                  <div id="sh-tg-personal-card" class="sh-subcard">
+                    <div class="sh-card-head">
+                      <h3>Telegram Personal Account (Official TDLib)</h3>
+                      <span id="sh-tg-tdlib-state-badge" class="sh-kind-badge sh-kind-personal">UNSTARTED</span>
+                    </div>
+                    <p class="muted small">Official TDLib user session protected by Windows DPAPI. Accesses your real private chats, groups, supergroups, channels, and search. Obtain API ID &amp; Hash from <a class="sh-msg-link" href="https://my.telegram.org" target="_blank" rel="noopener noreferrer">my.telegram.org</a> → API development tools.</p>
+                    <p id="sh-tg-personal-config-status" class="muted small">Checking TDLib status…</p>
+                    <div id="sh-tg-personal-identity" class="sh-ai-assess-box" hidden>
+                      <strong id="sh-tg-personal-user-label">Authenticated Personal Account</strong>
+                      <div class="sh-inline-row">
+                        <button id="sh-tg-personal-sync-btn" class="button button-secondary sh-btn-sm" type="button">Sync Personal Chats</button>
+                        <button id="sh-tg-personal-logout-btn" class="button button-secondary sh-btn-sm" type="button">Log Out &amp; Revoke Session</button>
+                      </div>
+                    </div>
+                    <div class="sh-inline-row">
+                      <button id="sh-tg-qr-start-btn" class="button button-primary sh-btn-sm" type="button">Show Telegram QR Code</button>
+                      <button id="sh-tg-qr-cancel-btn" class="button button-secondary sh-btn-sm" type="button" hidden>Cancel QR</button>
+                    </div>
+                    <div id="sh-tg-qr-box" class="sh-qr-box" hidden>
+                      <img id="sh-tg-qr-img" class="sh-qr-img" alt="Telegram TDLib QR Login">
+                      <p id="sh-tg-qr-status" class="muted small">Scan with Telegram Mobile (Settings → Devices → Link Desktop Device).</p>
+                    </div>
+                    <details id="sh-tg-api-keys-details" class="pi-details">
+                      <summary>Telegram API Keys (api_id &amp; api_hash)</summary>
+                      <form id="sh-tg-personal-config-form" class="compact-form">
+                        <label for="sh-tg-api-id">Telegram API ID</label>
+                        <input id="sh-tg-api-id" type="number" min="1" placeholder="12345678" required>
+                        <label for="sh-tg-api-hash">Telegram API Hash (stored DPAPI-encrypted)</label>
+                        <input id="sh-tg-api-hash" type="password" autocomplete="off" placeholder="32-char hex api_hash" required>
+                        <button class="button button-secondary sh-btn-sm" type="submit">Save Telegram API Keys</button>
+                      </form>
+                    </details>
+                    <form id="sh-tg-phone-form" class="compact-form">
+                      <label for="sh-tg-phone-number">Or Authenticate via Phone Number + Verification Code</label>
+                      <div class="sh-inline-row">
+                        <input id="sh-tg-phone-number" placeholder="+15551234567">
+                        <button id="sh-tg-phone-start-btn" class="button button-secondary sh-btn-sm" type="button">Send Code</button>
+                      </div>
+                      <label for="sh-tg-phone-code">Telegram Verification Code</label>
+                      <div class="sh-inline-row">
+                        <input id="sh-tg-phone-code" placeholder="12345" autocomplete="one-time-code">
+                        <button id="sh-tg-phone-verify-btn" class="button button-primary sh-btn-sm" type="submit">Verify Code</button>
+                      </div>
+                    </form>
+                    <form id="sh-tg-2fa-form" class="compact-form" hidden>
+                      <label for="sh-tg-2fa-password">Telegram Two-Step Verification Password</label>
+                      <p id="sh-tg-2fa-hint" class="muted small"></p>
+                      <input id="sh-tg-2fa-password" type="password" autocomplete="off" placeholder="Enter your Telegram 2FA cloud password" required>
+                      <button class="button button-primary sh-btn-sm" type="submit">Submit 2FA Password</button>
+                    </form>
+                  </div>
+                  <div id="sh-wa-companion-card" class="sh-subcard">
+                    <div class="sh-card-head">
+                      <h3>WhatsApp Personal — Official QR &amp; Companion</h3>
+                      <span id="sh-wa-companion-badge" class="sh-kind-badge sh-kind-business">OFFICIAL COMPANION</span>
+                    </div>
+                    <p class="muted small">Meta does not provide an official third-party QR login API for personal WhatsApp (unofficial scrapers risk account bans). Use official WhatsApp Web or Desktop to scan WhatsApp's Linked Devices QR, or generate an instant scannable <code>wa.me</code> Chat QR below.</p>
+                    <div class="sh-inline-row">
+                      <button id="sh-wa-open-web-qr-btn" class="button button-primary sh-btn-sm" type="button">Open Official WhatsApp Web QR</button>
+                      <button id="sh-wa-open-desktop-btn" class="button button-secondary sh-btn-sm" type="button">Open WhatsApp Desktop</button>
+                      <button id="sh-wa-check-companion-btn" class="button button-secondary sh-btn-sm" type="button">Check Status</button>
+                    </div>
+                    <p id="sh-wa-companion-status" class="muted small">Click Check Status to detect whether WhatsApp Desktop is open on your PC.</p>
+                    <form id="sh-wa-chat-qr-form" class="compact-form">
+                      <label for="sh-wa-qr-phone">WhatsApp Phone Number (E.164)</label>
+                      <input id="sh-wa-qr-phone" placeholder="+251911223344" required>
+                      <label for="sh-wa-qr-text">Pre-filled Message (optional)</label>
+                      <input id="sh-wa-qr-text" maxlength="500" placeholder="Optional pre-filled message">
+                      <div class="sh-inline-row">
+                        <button class="button button-secondary sh-btn-sm" type="submit">Generate WhatsApp Chat QR</button>
+                        <button id="sh-wa-web-qr-btn" class="button button-secondary sh-btn-sm" type="button">Show Web Companion QR</button>
+                      </div>
+                    </form>
+                    <div id="sh-wa-qr-box" class="sh-qr-box" hidden>
+                      <img id="sh-wa-qr-img" class="sh-qr-img" alt="WhatsApp QR Code">
+                      <p id="sh-wa-qr-status" class="muted small"></p>
+                      <a id="sh-wa-qr-link" class="sh-msg-link" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a>
+                    </div>
+                  </div>
+                  <div class="sh-subcard">
+                    <form id="sh-whatsapp-connect-form" class="compact-form">
+                      <h3>WhatsApp Business Cloud API (NOT Personal WhatsApp)</h3>
+                      <p class="muted small">Connect an official Meta WhatsApp Business Phone Number ID and Cloud API token.</p>
+                      <label for="sh-wa-phone-id">Phone Number ID</label>
+                      <input id="sh-wa-phone-id" placeholder="123456789012345" required>
+                      <label for="sh-wa-token">Cloud API Access Token (stored encrypted at rest)</label>
+                      <input id="sh-wa-token" type="password" autocomplete="off" placeholder="EAAG..." required>
+                      <label for="sh-wa-recipient">Default Recipient Phone E.164 (optional)</label>
+                      <input id="sh-wa-recipient" placeholder="+15551234567">
+                      <label for="sh-wa-name">Display Name (optional)</label>
+                      <input id="sh-wa-name" placeholder="My WhatsApp Business">
+                      <button class="button button-primary sh-btn-sm" type="submit">Connect WhatsApp Cloud API</button>
+                    </form>
+                    <form id="sh-wa-webhook-form" class="compact-form">
+                      <h4>Inbound &amp; Delivery Webhook Configuration</h4>
+                      <p id="sh-wa-webhook-status" class="muted small">Webhook path: <code>/api/v1/social-hub/webhooks/whatsapp</code></p>
+                      <label for="sh-wa-webhook-verify-token">Meta Webhook Verify Token</label>
+                      <input id="sh-wa-webhook-verify-token" type="password" autocomplete="off" placeholder="marda_wa_verify_token" required>
+                      <label for="sh-wa-webhook-app-secret">Meta App Secret (for X-Hub-Signature-256 verification)</label>
+                      <input id="sh-wa-webhook-app-secret" type="password" autocomplete="new-password" placeholder="Optional app secret">
+                      <button class="button button-secondary sh-btn-sm" type="submit">Save Webhook Settings</button>
+                    </form>
+                  </div>
+                  <form id="social-account-form" class="compact-form sh-subcard">
+                    <h3>Local Account Reference (Offline / Staging)</h3>
+                    <label for="social-account-platform">Platform</label>
+                    <select id="social-account-platform" required></select>
+                    <label for="social-account-name">Display name</label>
+                    <input id="social-account-name" maxlength="200" required>
+                    <label for="social-account-identifier">Account identifier</label>
+                    <input id="social-account-identifier" maxlength="200" required>
+                    <button class="button button-secondary sh-btn-sm" type="submit">Add local reference</button>
+                  </form>
+                </div>
+              </article>
+            </div>
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">MANAGED ACCOUNTS</p><h2>Your accounts &amp; capability details</h2></div></div>
+              <div id="social-account-list" class="sh-accounts-grid" aria-live="polite"></div>
+            </article>
+          </section>
+
+          <!-- 3-6. UNIFIED INBOX (shared workspace for inbox, comments, messages, mentions) -->
+          <section id="sh-tab-inbox" class="sh-panel" hidden>
+            <div class="sh-inbox-toolbar">
+              <input id="sh-inbox-search" type="search" placeholder="Search messages, senders, or topics across platforms…">
+              <div class="sh-filter-pills" id="sh-inbox-filter-pills">
+                <button class="sh-pill active" type="button" data-inbox-filter="">All</button>
+                <button class="sh-pill" type="button" data-inbox-filter="unread">Unread</button>
+                <button class="sh-pill" type="button" data-inbox-filter="unanswered">Unanswered</button>
+                <button class="sh-pill" type="button" data-inbox-filter="comments">Comments</button>
+                <button class="sh-pill" type="button" data-inbox-filter="direct_messages">Direct Messages</button>
+                <button class="sh-pill" type="button" data-inbox-filter="mentions">Mentions</button>
+                <button class="sh-pill" type="button" data-inbox-filter="positive">Positive</button>
+                <button class="sh-pill" type="button" data-inbox-filter="negative">Negative</button>
+                <button class="sh-pill" type="button" data-inbox-filter="opportunities">Opportunities</button>
+                <button class="sh-pill" type="button" data-inbox-filter="urgent">Urgent</button>
+                <button class="sh-pill" type="button" data-inbox-filter="archived">Archived</button>
+              </div>
+            </div>
+            <div class="sh-inbox-split">
+              <article class="panel-card sh-inbox-list-pane">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">INTERACTIONS</p><h2 id="sh-inbox-heading">Unified Inbox</h2></div>
+                  <div class="pi-row">
+                    <span id="sh-inbox-count" class="panel-count">0 ITEMS</span>
+                    <button id="sh-inbox-clear-read-btn" class="note-action" type="button">Clear Read</button>
+                    <button id="sh-inbox-clear-all-btn" class="note-action" type="button">Clear All</button>
+                  </div>
+                </div>
+                <div id="sh-inbox-list" class="sh-list"></div>
+              </article>
+              <article class="panel-card sh-inbox-detail-pane">
+                <div id="sh-inbox-detail" class="sh-inbox-detail-empty">
+                  <p class="muted">Select an incoming comment, message, mention, or email to inspect conversation history, AI understanding, and prepare an approved reply.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 7. CONTENT STUDIO -->
+          <section id="sh-tab-studio" class="sh-panel" hidden>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">CONTENT STUDIO</p><h2 id="social-draft-form-heading">Create a post draft</h2></div></div>
+                <div class="sh-studio-ai-bar">
+                  <input id="sh-studio-topic" type="text" placeholder="Topic or research angle (e.g. wearable biomedical sensors)…">
+                  <select id="sh-studio-note-select"><option value="">Optional: From Knowledge Note…</option></select>
+                  <div class="sh-studio-ai-buttons">
+                    <button class="sh-pill" type="button" data-studio-assist="ideas">Ideas</button>
+                    <button class="sh-pill" type="button" data-studio-assist="draft">Draft Post</button>
+                    <button class="sh-pill" type="button" data-studio-assist="rewrite">Rewrite</button>
+                    <button class="sh-pill" type="button" data-studio-assist="headline">Headlines</button>
+                    <button class="sh-pill" type="button" data-studio-assist="hashtags">Hashtags</button>
+                    <button class="sh-pill" type="button" data-studio-assist="cta">CTA</button>
+                    <button class="sh-pill" type="button" data-studio-assist="summarize">Summarize</button>
+                    <button class="sh-pill" type="button" data-studio-assist="video_metadata">Video Title/Desc</button>
+                    <button class="sh-pill" type="button" data-studio-assist="from_note">From Note</button>
+                  </div>
+                </div>
+                <form id="social-draft-form" class="compact-form">
+                  <label for="social-draft-platform">Primary Platform</label>
+                  <select id="social-draft-platform" required></select>
+                  <label for="social-draft-type">Content Type</label>
+                  <select id="social-draft-type">
+                    <option value="text">Text</option>
+                    <option value="image">Image</option>
+                    <option value="video">Video</option>
+                    <option value="link">Link</option>
+                    <option value="document">Document</option>
+                  </select>
+                  <label for="social-draft-title">Title / Headline</label>
+                  <input id="social-draft-title" maxlength="200" required>
+                  <label for="social-draft-content">Content</label>
+                  <textarea id="social-draft-content" maxlength="20000" rows="7"></textarea>
+                  <label for="social-draft-hashtags">Hashtags (comma separated)</label>
+                  <input id="social-draft-hashtags" placeholder="#Biomedical, #Engineering">
+                  <label for="social-draft-mentions">Mentions (comma separated)</label>
+                  <input id="social-draft-mentions" placeholder="@colleague">
+                  <label for="social-draft-link">Link URL (optional)</label>
+                  <input id="social-draft-link" type="url" placeholder="https://…">
+                  <label for="social-draft-media-url">Media URL (optional; required for Instagram/TikTok)</label>
+                  <input id="social-draft-media-url" type="url" placeholder="https://…">
+                  <div class="note-form-actions">
+                    <button id="save-social-draft" class="button button-primary sh-btn-sm" type="submit">Save draft</button>
+                    <button id="sh-adapt-preview-btn" class="button button-secondary sh-btn-sm" type="button">Adapt &amp; Preview</button>
+                    <button id="cancel-social-draft-edit" class="button button-secondary sh-btn-sm" type="button" hidden>Cancel edit</button>
+                    <button class="button button-secondary sh-btn-sm marda-ai-write-trigger" type="button" data-ai-write-form="social-draft-form">✨ AI Write Draft</button>
+                  </div>
+                </form>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">PLATFORM ADAPTATION &amp; VALIDATION</p><h2>Live previews &amp; saved drafts</h2></div></div>
+                <div id="sh-studio-previews" class="sh-list"></div>
+                <hr class="sh-divider">
+                <div id="social-draft-list" class="social-draft-list" aria-live="polite"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 8. PUBLISHING CALENDAR -->
+          <section id="sh-tab-calendar" class="sh-panel" hidden>
+            <article id="sh-ai-autopost-card" class="panel-card sh-ai-autopost-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">GEMINI AUTOMATED PUBLISHER</p>
+                  <h2>AI Auto-Post &amp; Scheduled Publishing</h2>
+                  <p class="muted small">Generate tailored post text with Gemini, preview per platform, approve once, and publish immediately or automatically on schedule.</p>
+                </div>
+                <div class="sh-filter-pills" id="sh-autopost-tabs" role="tablist" aria-label="AI Auto-Post views">
+                  <button class="sh-pill active" type="button" data-ap-tab="compose">✨ Gemini Composer</button>
+                  <button class="sh-pill" type="button" data-ap-tab="preview">👁 Platform Previews</button>
+                </div>
+              </div>
+              <div id="sh-ap-pane-compose">
+                <form id="sh-ai-autopost-form" class="compact-form">
+                  <div class="sh-autopost-ai-pills" role="toolbar" aria-label="Gemini writing actions">
+                    <button class="sh-chip-btn" type="button" data-ap-assist="rewrite">✨ Polish with Gemini</button>
+                    <button class="sh-chip-btn" type="button" data-ap-assist="headline">🎯 Generate Hooks</button>
+                    <button class="sh-chip-btn" type="button" data-ap-assist="ideas">💡 Expand Ideas</button>
+                    <button id="sh-ap-load-last-btn" class="sh-chip-btn" type="button">📥 Load Last AI Answer</button>
+                    <button id="sh-ap-clear-btn" class="sh-chip-btn" type="button">✕ Clear</button>
+                  </div>
+                  <label for="sh-autopost-topic">Topic, Idea, or Key Points</label>
+                  <textarea id="sh-autopost-topic" rows="4" maxlength="6000" placeholder="e.g. Share 3 practical lessons from building a local AI assistant for biomedical engineering workflows…" required></textarea>
+                  <div class="marda-field-grid">
+                    <div class="marda-field">
+                      <label for="sh-autopost-tone">Tone</label>
+                      <select id="sh-autopost-tone">
+                        <option value="professional">Professional</option>
+                        <option value="engaging">Engaging</option>
+                        <option value="conversational">Conversational</option>
+                        <option value="concise">Concise</option>
+                        <option value="technical">Technical</option>
+                        <option value="business">Business</option>
+                        <option value="friendly">Friendly</option>
+                      </select>
+                    </div>
+                    <div class="marda-field">
+                      <label for="sh-autopost-note">From Knowledge Note (optional)</label>
+                      <select id="sh-autopost-note"><option value="">No source note</option></select>
+                    </div>
+                  </div>
+                  <span class="form-label-text" id="sh-autopost-accounts-label">Target Connected Social Accounts</span>
+                  <div id="sh-autopost-accounts-checks" class="sh-check-grid" aria-labelledby="sh-autopost-accounts-label"></div>
+                  <div class="sh-media-attach-bar" id="sh-shared-media-bar">
+                    <div class="sh-media-attach-head">
+                      <strong>📎 Attach Audio, Video, Document or Image (shared with Auto-Post, Stage &amp; Website Forward)</strong>
+                      <span class="muted small">Telegram: All · LinkedIn: Image / PDF / Doc / MP4 · Facebook: Photo / Video</span>
+                    </div>
+                    <div class="sh-media-attach-controls">
+                      <label class="button button-secondary sh-btn-sm sh-file-btn">
+                        ⬆ Upload File
+                        <input id="sh-media-file-input" type="file" accept="audio/*,video/*,image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip" hidden>
+                      </label>
+                      <select id="sh-media-library-select" aria-label="Pick from MARDA Library">
+                        <option value="">Pick from MARDA Library (videos &amp; audio)…</option>
+                      </select>
+                      <button id="sh-media-library-add-btn" class="button button-secondary sh-btn-sm" type="button">+ Attach</button>
+                      <select id="sh-media-website-select" aria-label="Include website link">
+                        <option value="">Include Website Link (optional)…</option>
+                      </select>
+                      <input id="sh-media-link-url" type="url" maxlength="2000" placeholder="https://yourwebsite.com">
+                    </div>
+                    <div id="sh-attached-media-chips" class="sh-media-chips"></div>
+                  </div>
+                  <div class="marda-field-grid">
+                    <div class="marda-field">
+                      <label for="sh-autopost-scheduled-at">Auto-Publish Schedule (optional · leave blank for immediate on approval)</label>
+                      <input id="sh-autopost-scheduled-at" type="datetime-local">
+                      <div class="sh-ap-sched-pills">
+                        <button class="sh-chip-btn" type="button" data-ap-sched="now">Now (on approve)</button>
+                        <button class="sh-chip-btn" type="button" data-ap-sched="1h">+1 Hour</button>
+                        <button class="sh-chip-btn" type="button" data-ap-sched="tonight">Tonight 7 PM</button>
+                        <button class="sh-chip-btn" type="button" data-ap-sched="tomorrow9">Tomorrow 9 AM</button>
+                      </div>
+                    </div>
+                    <div class="marda-field">
+                      <label class="sh-check-inline"><input id="sh-autopost-adapt" type="checkbox" checked> Adapt tone, length &amp; hashtags per platform</label>
+                    </div>
+                  </div>
+                  <div class="pi-row">
+                    <button id="sh-autopost-submit-btn" class="button button-primary sh-btn-sm" type="submit">✨ Generate &amp; Stage with Gemini</button>
+                    <button id="sh-ap-preview-btn" class="button button-secondary sh-btn-sm" type="button">👁 Preview per Platform</button>
+                  </div>
+                </form>
+              </div>
+              <div id="sh-ap-pane-preview" hidden>
+                <div id="sh-ap-preview-tabs" class="sh-filter-pills"></div>
+                <div id="sh-ap-preview-body" class="sh-list">
+                  <p class="muted small">Write a topic in Gemini Composer and pick at least one social account to preview adapted content per platform.</p>
+                </div>
+              </div>
+              <div id="sh-autopost-result" class="sh-ai-assess-box" hidden></div>
+            </article>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">MULTI-PLATFORM PUBLISHING</p><h2>Stage post for approval &amp; schedule</h2></div></div>
+                <form id="sh-publish-stage-form" class="compact-form">
+                  <label for="sh-pub-draft-select">Source Draft (optional)</label>
+                  <select id="sh-pub-draft-select"><option value="">Write custom post below…</option></select>
+                  <span class="form-label-text" id="sh-pub-accounts-label">Target Accounts</span>
+                  <div id="sh-pub-accounts-checks" class="sh-check-grid" aria-labelledby="sh-pub-accounts-label"></div>
+                  <label for="sh-pub-title">Title</label>
+                  <input id="sh-pub-title" maxlength="200" placeholder="Post headline">
+                  <label for="sh-pub-content">Content</label>
+                  <textarea id="sh-pub-content" rows="5" placeholder="Adapted automatically per selected platform if checked below…"></textarea>
+                  <label for="sh-pub-scheduled-at">Schedule date &amp; time (leave blank for immediate upon approval)</label>
+                  <input id="sh-pub-scheduled-at" type="datetime-local">
+                  <label class="sh-check-inline"><input id="sh-pub-adapt" type="checkbox" checked> Adapt tone, length, and hashtags per platform</label>
+                  <div class="pi-row">
+                    <button class="button button-primary sh-btn-sm" type="submit">Stage for owner approval</button>
+                    <button class="button button-secondary sh-btn-sm marda-ai-write-trigger" type="button" data-ai-write-form="social-publish-form">✨ AI Write Post</button>
+                  </div>
+                </form>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">CONTENT CALENDAR</p><h2>Publishing queue</h2></div>
+                  <div class="sh-filter-pills">
+                    <button class="sh-pill" type="button" data-cal-view="daily">Daily</button>
+                    <button class="sh-pill active" type="button" data-cal-view="weekly">Weekly</button>
+                    <button class="sh-pill" type="button" data-cal-view="monthly">Monthly</button>
+                    <button id="sh-cal-clear-history-btn" class="note-action" type="button">Clear History</button>
+                  </div>
+                </div>
+                <div id="sh-calendar-list" class="sh-list"></div>
+              </article>
+            </div>
+            <article class="panel-card sh-forward-website-card" id="sh-forward-website-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">WEBSITE &amp; CMS FORWARDING</p>
+                  <h2>🌐 Forward Post, Audio, Video or Document to Any Website</h2>
+                  <p class="muted small">Select your personal or company website (or paste any URL) to generate a UTM-tracked link and responsive HTML embed snippet — or POST directly to a CMS webhook.</p>
+                </div>
+              </div>
+              <form id="sh-forward-website-form" class="compact-form">
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="sh-fwd-company-select">Connected Personal / Company Website</label>
+                    <select id="sh-fwd-company-select"><option value="">Custom Website URL below…</option></select>
+                  </div>
+                  <div class="marda-field">
+                    <label for="sh-fwd-website-url">Website URL</label>
+                    <input id="sh-fwd-website-url" type="url" placeholder="https://yourwebsite.com">
+                  </div>
+                </div>
+                <div class="marda-field-grid">
+                  <div class="marda-field">
+                    <label for="sh-fwd-title">Post Headline (optional — pulls from Composer if blank)</label>
+                    <input id="sh-fwd-title" maxlength="200" placeholder="e.g. How an MRI Scanner Works">
+                  </div>
+                  <div class="marda-field">
+                    <label for="sh-fwd-webhook">Optional CMS Webhook URL (for instant auto-publish to your site)</label>
+                    <input id="sh-fwd-webhook" type="url" placeholder="https://your-site.com/api/posts-webhook">
+                  </div>
+                </div>
+                <div class="pi-row">
+                  <button class="button button-primary sh-btn-sm" type="submit">🌐 Forward &amp; Build Website Embed</button>
+                  <button id="sh-fwd-copy-html-btn" class="button button-secondary sh-btn-sm" type="button" hidden>Copy HTML Embed</button>
+                  <button id="sh-fwd-copy-url-btn" class="button button-secondary sh-btn-sm" type="button" hidden>Copy Tracked URL</button>
+                </div>
+              </form>
+              <div id="sh-fwd-result" class="sh-ai-assess-box" hidden></div>
+            </article>
+          </section>
+
+          <!-- 9. ANALYTICS -->
+          <section id="sh-tab-analytics" class="sh-panel" hidden>
+            <div class="sh-analytics-header">
+              <p class="muted small" id="sh-analytics-note">Metrics reflect actual authorized API data stored in SQLite. Unavailable metrics remain blank rather than fabricated.</p>
+              <button id="sh-refresh-analytics-btn" class="button button-secondary sh-btn-sm" type="button">Refresh AI analysis</button>
+            </div>
+            <div id="sh-analytics-kpis" class="sh-kpi-grid"></div>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">MEASURED TRENDS</p><h2>Post &amp; snapshot performance</h2></div></div>
+                <div id="sh-analytics-chart" class="sh-chart-box"></div>
+                <div id="sh-analytics-posts" class="sh-list"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">AI PERFORMANCE INTELLIGENCE</p><h2>Measured vs AI interpretations</h2></div></div>
+                <div id="sh-analytics-ai" class="sh-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 10. AUDIENCE INSIGHTS -->
+          <section id="sh-tab-insights" class="sh-panel" hidden>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">AUDIENCE FEEDBACK INTELLIGENCE</p><h2>Traceable audience insights</h2></div>
+                <button id="sh-generate-insights-btn" class="button button-primary sh-btn-sm" type="button">Analyze interactions</button>
+              </div>
+              <p class="muted small">Every insight below links directly to its underlying synced inbox interactions. Individual followers are never profiled.</p>
+              <div id="sh-insights-list" class="sh-list"></div>
+            </article>
+          </section>
+
+          <!-- 11. REPORTS -->
+          <section id="sh-tab-reports" class="sh-panel" hidden>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">PERFORMANCE &amp; ACTIVITY REPORTS</p><h2>Daily, weekly, and monthly reports</h2></div>
+                <div class="sh-inline-row">
+                  <select id="sh-report-period">
+                    <option value="daily">Daily</option>
+                    <option value="weekly" selected>Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                  <button id="sh-generate-report-btn" class="button button-primary sh-btn-sm" type="button">Generate report</button>
+                  <button id="sh-reports-clear-btn" class="button button-secondary sh-btn-sm" type="button">Clear Reports</button>
+                </div>
+              </div>
+              <div id="sh-reports-list" class="sh-list"></div>
+            </article>
+          </section>
+
+          <!-- 12. AUTOMATION RULES -->
+          <section id="sh-tab-automation" class="sh-panel" hidden>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">OWNER IDENTITY &amp; TONE</p><h2>Communication profile</h2></div></div>
+                <form id="sh-owner-profile-form" class="compact-form">
+                  <label for="sh-profile-bio">Professional bio / identity</label>
+                  <textarea id="sh-profile-bio" rows="3"></textarea>
+                  <label for="sh-profile-topics">Expertise topics (comma separated)</label>
+                  <input id="sh-profile-topics" placeholder="Biomedical engineering, AI systems">
+                  <label for="sh-profile-tone">Default tone</label>
+                  <select id="sh-profile-tone">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="concise">Concise</option>
+                    <option value="detailed">Detailed</option>
+                    <option value="technical">Technical</option>
+                    <option value="appreciative">Appreciative</option>
+                    <option value="diplomatic">Diplomatic</option>
+                    <option value="business">Business-oriented</option>
+                  </select>
+                  <label for="sh-profile-signature">Signature notes (optional)</label>
+                  <input id="sh-profile-signature">
+                  <button class="button button-primary sh-btn-sm" type="submit">Save communication profile</button>
+                </form>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">OPT-IN LOW-RISK AUTOMATION</p><h2>Approval &amp; safety rules</h2></div></div>
+                <div class="notice"><span aria-hidden="true">!</span><span>High-risk categories (legal threats, medical advice, sensitive PII, financial commitments, serious complaints, security incidents) are permanently blocked from automation and always escalated to you.</span></div>
+                <form id="sh-automation-form" class="compact-form">
+                  <label for="sh-auto-platform">Platform</label>
+                  <select id="sh-auto-platform"></select>
+                  <label for="sh-auto-categories">Permitted low-risk categories (comma separated, e.g. appreciation)</label>
+                  <input id="sh-auto-categories" value="appreciation">
+                  <label class="sh-check-inline"><input id="sh-auto-enabled" type="checkbox"> Enable narrow low-risk automation</label>
+                  <label class="sh-check-inline"><input id="sh-auto-require-review" type="checkbox" checked> Still require explicit owner approval before sending</label>
+                  <button class="button button-primary sh-btn-sm" type="submit">Save rule</button>
+                </form>
+                <div id="sh-automation-list" class="sh-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 12b. AI MEDICAL-TECH & CONCEPT VIDEO STUDIO -->
+          <section id="sh-tab-video-studio" class="sh-panel" hidden>
+            <article class="panel-card vs-hero-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">GEMINI VISUALS · LIVE ANIMATIONS · NEURAL VOICE · ATTRIBUTION</p>
+                  <h2>🎬 AI Medical-Tech &amp; Concept Video Studio</h2>
+                  <p class="muted small">Generate photorealistic medical equipment &amp; technology explainers with live 30 FPS engineering animations, British neural voiceover, burned-in subtitles, brand watermarks, and UTM attribution across your personal &amp; company websites and social accounts.</p>
+                </div>
+                <span id="vs-status-pill" class="vs-pill">READY</span>
+              </div>
+
+              <div class="vs-presets" id="vs-presets">
+                <button type="button" class="vs-preset-chip" data-vs-preset="How an MRI Scanner Works: Superconducting Coils, Gradient Fields, and RF Resonance">🧲 MRI Scanner Physics</button>
+                <button type="button" class="vs-preset-chip" data-vs-preset="ICU Mechanical Ventilator Modes, Pressure Control, and PEEP Explained">🫁 ICU Ventilator</button>
+                <button type="button" class="vs-preset-chip" data-vs-preset="12-Lead ECG Signal Acquisition, Differential Amplification, and QRS Detection">💓 12-Lead ECG</button>
+                <button type="button" class="vs-preset-chip" data-vs-preset="Pulse Oximeter SpO2 Dual-Wavelength Optical Physics and PPG Waveform">🔴 Pulse Oximeter SpO2</button>
+                <button type="button" class="vs-preset-chip" data-vs-preset="Helical CT Scanner X-Ray Gantry Rotation and Image Reconstruction">🩻 Helical CT Scanner</button>
+                <button type="button" class="vs-preset-chip" data-vs-preset="Medical Ultrasound Phased-Array Piezoelectric Beamforming and Doppler Blood Flow">🔊 Ultrasound &amp; Doppler</button>
+              </div>
+
+              <form id="vs-generate-form" class="vs-form">
+                <label for="vs-topic">Concept, Medical Equipment, or Topic</label>
+                <textarea id="vs-topic" rows="2" placeholder="e.g. How an MRI scanner uses superconducting magnets and RF pulses to create soft-tissue images…" required></textarea>
+
+                <div class="vs-grid-4">
+                  <label>Domain
+                    <select id="vs-domain">
+                      <option value="medical_tech">Medical Equipment &amp; Tech</option>
+                      <option value="biomedical_engineering">Biomedical Engineering</option>
+                      <option value="healthcare_ai">Healthcare AI &amp; Diagnostics</option>
+                      <option value="general">General Concept / Explainer</option>
+                    </select>
+                  </label>
+                  <label>Aspect Format
+                    <select id="vs-aspect">
+                      <option value="16:9">16:9 (YouTube / LinkedIn / Website)</option>
+                      <option value="9:16">9:16 (Reels / Shorts / TikTok)</option>
+                      <option value="1:1">1:1 (Instagram / LinkedIn Feed)</option>
+                    </select>
+                  </label>
+                  <label>Visual Style
+                    <select id="vs-style">
+                      <option value="realistic_3d_medical">Realistic 3D Medical Render</option>
+                      <option value="dark_clinical_tech">Dark Clinical Tech</option>
+                      <option value="blueprint_engineering">Engineering Blueprint</option>
+                      <option value="clean_white_studio">Clean Hospital Studio</option>
+                    </select>
+                  </label>
+                  <label>Narrator Voice
+                    <select id="vs-voice">
+                      <option value="en-GB-SoniaNeural">British Female (Sonia · Neural)</option>
+                      <option value="en-GB-RyanNeural">British Male (Ryan · Neural)</option>
+                      <option value="en-US-JennyNeural">US Female (Jenny · Neural)</option>
+                      <option value="en-US-GuyNeural">US Male (Guy · Neural)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="vs-brand-box">
+                  <p class="eyebrow">BRAND, COMPANY &amp; WEBSITE ATTRIBUTION</p>
+                  <div class="vs-grid-4">
+                    <label>Attribute To
+                      <select id="vs-company-select">
+                        <option value="">Personal Website / Brand</option>
+                      </select>
+                    </label>
+                    <label>Brand Name
+                      <input id="vs-brand-name" maxlength="120" placeholder="Your name or company">
+                    </label>
+                    <label>Website URL (UTM Tracked)
+                      <input id="vs-brand-website" maxlength="300" placeholder="https://yourwebsite.com">
+                    </label>
+                    <label>End-Card Call to Action
+                      <input id="vs-cta-text" maxlength="160" placeholder="e.g. Visit our website for specs">
+                    </label>
+                  </div>
+                  <div class="vs-options-row">
+                    <label class="vs-inline-num">Scenes
+                      <input id="vs-scene-count" type="number" min="3" max="7" value="5">
+                    </label>
+                    <label class="sec-check"><input id="vs-gen-images" type="checkbox" checked> Generate realistic AI scene visuals (Gemini)</label>
+                    <label class="sec-check"><input id="vs-burn-subs" type="checkbox" checked> Burn synchronized subtitles onto video</label>
+                    <label class="sec-check"><input id="vs-show-badge" type="checkbox" checked> Show brand watermark &amp; end-card CTA</label>
+                  </div>
+                </div>
+
+                <div class="vs-action-row">
+                  <button id="vs-generate-btn" class="button button-primary" type="submit">✨ Generate Animated Explainer Video</button>
+                  <span id="vs-progress-msg" class="muted small"></span>
+                </div>
+              </form>
+            </article>
+
+            <div class="vs-stage-grid">
+              <article class="panel-card vs-player-card">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">30 FPS LIVE COMPOSITOR &amp; EXPORTER</p>
+                    <h3 id="vs-active-title">Generate or select a video project</h3>
+                  </div>
+                  <span id="vs-active-meta" class="vs-pill">No project</span>
+                </div>
+                <div id="vs-canvas-wrap" class="vs-canvas-wrap">
+                  <canvas id="vs-canvas" width="1280" height="720"></canvas>
+                </div>
+                <div class="vs-controls-row">
+                  <button id="vs-play-btn" class="button button-primary button-sm" type="button" disabled>▶ Play Preview</button>
+                  <button id="vs-pause-btn" class="button button-secondary button-sm" type="button" disabled>⏸ Pause</button>
+                  <button id="vs-render-btn" class="button button-primary button-sm vs-btn-render" type="button" disabled>🎬 Render &amp; Download Video</button>
+                  <button id="vs-download-srt-btn" class="button button-secondary button-sm" type="button" disabled>📄 Download .srt</button>
+                  <button id="vs-send-autopost-btn" class="button button-secondary button-sm" type="button" disabled>🚀 Send to AI Auto-Post</button>
+                  <button id="vs-delete-project-btn" class="button button-secondary button-sm" type="button" disabled>🗑 Delete</button>
+                </div>
+                <div id="vs-render-status" class="muted small"></div>
+                <div id="vs-scene-scrub" class="vs-scene-scrub"></div>
+              </article>
+
+              <article class="panel-card vs-projects-card">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">SAVED VIDEO LIBRARY</p>
+                    <h3>Projects &amp; Filter</h3>
+                  </div>
+                  <select id="vs-library-company-filter" aria-label="Filter videos by company">
+                    <option value="">All Brands</option>
+                  </select>
+                </div>
+                <div id="vs-projects-list" class="vs-projects-list">
+                  <p class="muted small">No video projects yet. Pick a medical-equipment preset above and click Generate.</p>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel-card" id="vs-scene-editor-card" hidden>
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">STORYBOARD &amp; ANIMATION EDITOR</p>
+                  <h3>Refine Scenes, Animations &amp; AI Visuals</h3>
+                </div>
+              </div>
+              <div id="vs-scenes-editor" class="vs-scenes-editor"></div>
+            </article>
+
+            <article class="panel-card" id="vs-attribution-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">PERSONAL &amp; COMPANY TRACKING</p>
+                  <h3>📊 Website &amp; Social Media Attribution Tracker</h3>
+                  <p class="muted small">Copy UTM-tracked links or website embed code for the active video, and track published URLs, views, clicks, and engagement across personal websites, company websites, and social channels.</p>
+                </div>
+              </div>
+              <div id="vs-attr-kpis" class="sec-kpi-grid"></div>
+              <div class="vs-two-col">
+                <div class="vs-sub-panel">
+                  <h4>UTM-Tracked Attribution Links</h4>
+                  <div id="vs-utm-links" class="vs-utm-links"><p class="muted small">Select a video with a Website URL to generate UTM attribution links.</p></div>
+                  <h4 class="vs-mt">Website HTML Embed Snippet</h4>
+                  <textarea id="vs-embed-code" rows="4" readonly placeholder="Select a video to get its embed snippet…"></textarea>
+                  <button id="vs-copy-embed-btn" class="button button-secondary button-sm" type="button">Copy Embed Code</button>
+                </div>
+                <div class="vs-sub-panel">
+                  <h4>Log Published Social / Website Link</h4>
+                  <form id="vs-pub-form" class="vs-pub-form">
+                    <div class="vs-grid-2">
+                      <select id="vs-pub-platform">
+                        <option value="website">Website</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="x">X / Twitter</option>
+                      </select>
+                      <input id="vs-pub-url" placeholder="https://published-post-or-page-url" required>
+                    </div>
+                    <div class="vs-grid-3">
+                      <input id="vs-pub-views" type="number" min="0" placeholder="Views">
+                      <input id="vs-pub-clicks" type="number" min="0" placeholder="Clicks">
+                      <input id="vs-pub-eng" type="number" min="0" placeholder="Engagement">
+                    </div>
+                    <button class="button button-primary button-sm" type="submit">+ Track Published URL</button>
+                  </form>
+                  <div id="vs-pub-list" class="vs-pub-list"><p class="muted small">No tracked publications for this video yet.</p></div>
+                </div>
+              </div>
+              <div id="vs-brand-breakdown" class="vs-brand-breakdown"></div>
+            </article>
+          </section>
+
+          <!-- 13. INTEGRATION SETTINGS -->
+          <section id="sh-tab-settings" class="sh-panel" hidden>
+            <div class="sh-two-col">
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">DEVELOPER APP CREDENTIALS</p><h2>OAuth 2.0 client setup</h2></div></div>
+                <form id="sh-oauth-app-form" class="compact-form">
+                  <label for="sh-oauth-app-platform">Platform</label>
+                  <select id="sh-oauth-app-platform"></select>
+                  <label for="sh-oauth-default-callback">Callback / Redirect URI to register in Developer Portal</label>
+                  <div class="sh-inline-row">
+                    <input id="sh-oauth-default-callback" readonly>
+                    <button id="sh-copy-callback-btn" class="button button-secondary sh-btn-sm" type="button">Copy URI</button>
+                  </div>
+                  <label for="sh-oauth-client-id">Client ID / App ID / Client Key</label>
+                  <input id="sh-oauth-client-id" required>
+                  <label for="sh-oauth-client-secret">Client Secret (encrypted at rest; never displayed)</label>
+                  <input id="sh-oauth-client-secret" type="password" autocomplete="off" required>
+                  <label for="sh-oauth-scopes">OAuth Scopes / Privileges (comma or space separated)</label>
+                  <input id="sh-oauth-scopes" placeholder="Auto-filled from platform defaults">
+                  <label for="sh-oauth-redirect-uri">Redirect URI (optional override)</label>
+                  <input id="sh-oauth-redirect-uri" placeholder="Defaults to the callback URI above">
+                  <button class="button button-primary sh-btn-sm" type="submit">Save OAuth credentials</button>
+                </form>
+                <div id="sh-oauth-app-list" class="sh-list"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">NOTIFICATION PREFERENCES</p><h2>Alerts &amp; quiet hours</h2></div></div>
+                <form id="sh-notif-prefs-form" class="compact-form">
+                  <label for="sh-notif-min-priority">Minimum Priority</label>
+                  <select id="sh-notif-min-priority">
+                    <option value="low">Low (All)</option>
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent only</option>
+                  </select>
+                  <label for="sh-notif-frequency">Delivery Frequency</label>
+                  <select id="sh-notif-frequency">
+                    <option value="realtime">Real-time</option>
+                    <option value="hourly_digest">Hourly digest</option>
+                    <option value="daily_digest">Daily digest</option>
+                  </select>
+                  <div class="sh-inline-row">
+                    <input id="sh-notif-quiet-start" type="time" aria-label="Quiet hours start">
+                    <span class="muted small">to</span>
+                    <input id="sh-notif-quiet-end" type="time" aria-label="Quiet hours end">
+                  </div>
+                  <label class="sh-check-inline"><input id="sh-notif-desktop" type="checkbox" checked> Desktop / in-app alerts</label>
+                  <label class="sh-check-inline"><input id="sh-notif-sound" type="checkbox"> Sound alert</label>
+                  <button class="button button-primary sh-btn-sm" type="submit">Save preferences</button>
+                </form>
+              </article>
+            </div>
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">SECURITY &amp; APPROVAL TRAIL</p><h2>Social Hub audit log</h2></div>
+                <button id="sh-audit-clear-btn" class="button button-secondary sh-btn-sm" type="button">Clear Log</button>
+              </div>
+              <div id="sh-audit-list" class="sh-list"></div>
+            </article>
+          </section>
+
+          <footer class="footer"><span>MARDA · SOCIAL WORKSPACE</span><span>All external actions require owner authorization</span></footer>
+        </main>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
