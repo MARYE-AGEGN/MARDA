@@ -1,0 +1,43 @@
+from backend.services.social_media.adapters import (
+    FacebookAdapter,
+    GmailAdapter,
+    InstagramAdapter,
+    LinkedInAdapter,
+    PlatformRegistry,
+    TelegramAdapter,
+    TikTokAdapter,
+    XAdapter,
+    YouTubeAdapter,
+    create_default_registry,
+)
+from backend.services.social_media.base import (
+    CAPABILITY_NAMES,
+    SUPPORT_STATUSES,
+    BasePlatformAdapter,
+    CapabilitySpec,
+    PlatformAdapterError,
+    PlatformAuthError,
+    PlatformPermissionError,
+    PlatformRateLimitError,
+)
+
+__all__ = [
+    "CAPABILITY_NAMES",
+    "SUPPORT_STATUSES",
+    "BasePlatformAdapter",
+    "CapabilitySpec",
+    "PlatformAdapterError",
+    "PlatformAuthError",
+    "PlatformPermissionError",
+    "PlatformRateLimitError",
+    "PlatformRegistry",
+    "LinkedInAdapter",
+    "FacebookAdapter",
+    "InstagramAdapter",
+    "YouTubeAdapter",
+    "TikTokAdapter",
+    "XAdapter",
+    "TelegramAdapter",
+    "GmailAdapter",
+    "create_default_registry",
+]
